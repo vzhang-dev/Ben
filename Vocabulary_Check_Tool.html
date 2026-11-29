@@ -1505,6 +1505,388 @@
       transform: translateY(-1px);
     }
 
+    /* Mob HP Bar & Status Effects */
+    .mob-hp-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .mob-hp-track {
+      width: 96px;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .mob-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ef4444, #22c55e);
+      transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    }
+
+    .mob-hp-fill.low {
+      background: linear-gradient(90deg, #dc2626, #f97316);
+    }
+
+    .mob-hp-text {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fca5a5;
+      text-shadow: 1px 1px 0 #000;
+      white-space: nowrap;
+    }
+
+    .boss-tag {
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+      vertical-align: middle;
+      box-shadow: 0 1px 4px rgba(220, 38, 38, 0.6);
+    }
+
+    .player-buffs {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      margin-left: 4px;
+    }
+
+    .buff-pill {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.25);
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    /* Interactive Usable Hotbar Slots */
+    .mc-slot.usable {
+      cursor: pointer;
+      border-top-color: #fde047 !important;
+      border-left-color: #fde047 !important;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.35);
+    }
+
+    .mc-slot.usable:hover {
+      transform: translateY(-3px) scale(1.08);
+      background: #2563eb !important;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.65);
+      z-index: 5;
+    }
+
+    .mc-slot.usable:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    .mc-slot-use-tag {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #facc15;
+      color: #0f172a;
+      font-size: 0.5rem;
+      font-weight: 900;
+      padding: 0 3px;
+      border-radius: 3px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.45);
+    }
+
+    .dmg-popup {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid #fef08a;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 10;
+      animation: dmgFloat 0.85s ease forwards;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    @keyframes dmgFloat {
+      0% { opacity: 1; transform: translate(-50%, 4px) scale(0.85); }
+      35% { opacity: 1; transform: translate(-50%, -8px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -20px) scale(0.95); }
+    }
+
+    /* Eliminated Option Card Style */
+    .option-card.eliminated {
+      opacity: 0.38 !important;
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      border-style: dashed !important;
+      pointer-events: none !important;
+      text-decoration: line-through;
+      transform: none !important;
+    }
+
+    .elim-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+      text-decoration: none !important;
+    }
+
+    .item-clue-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      max-width: 55%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Session Mode Switcher Tabs */
+    .session-tabs-bar {
+      display: flex;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .session-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .session-tab-btn:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .session-tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .session-tab-btn.active.memorize-active {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+    }
+
+    /* Hide Choices / Spelling Mode Toggle Button */
+    .mode-action-pill {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-action-pill:hover {
+      background: #ddd6fe;
+      border-color: #8b5cf6;
+      transform: translateY(-1px);
+    }
+
+    .mode-action-pill.active-spell {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .options-list.hidden-choices {
+      display: none !important;
+    }
+
+    /* Spelling Input Box covering/replacing the 4 Choices area */
+    .spelling-panel {
+      display: none !important;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-height: 112px;
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 12px 16px;
+      animation: fadeSlideUp 0.18s ease-out;
+    }
+
+    .spelling-panel.active {
+      display: flex !important;
+    }
+
+    .spelling-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spelling-pattern-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spelling-pattern-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .spelling-pattern-letters {
+      font-family: "SF Mono", "Menlo", "Monaco", "Courier New", monospace;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #1e40af;
+      background: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+    }
+
+    .hint-letter-btn {
+      background: #ffffff;
+      color: #2563eb;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hint-letter-btn:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+
+    .spelling-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .spelling-input {
+      flex: 1;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .spelling-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .spelling-input.correct-spell {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      color: #15803d;
+    }
+
+    .spelling-input.wrong-spell {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .spelling-check-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+      transition: all 0.15s ease;
+    }
+
+    .spelling-check-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+
+    .spelling-check-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .spelling-feedback {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -1560,15 +1942,16 @@
           <div class="mc-nametag">
             <span>🛡️ Player: Armyere</span>
             <span id="mcRankText" style="color:#38bdf8; font-size:0.78rem;">[Wood Crafter]</span>
+            <span class="player-buffs" id="mcPlayerBuffs"></span>
           </div>
-          <div class="mc-hearts-row" id="mcHeartsRow" title="Armyere Health (10 Hearts)"></div>
+          <div class="mc-hearts-row" id="mcHeartsRow" title="Armyere Health"></div>
         </div>
         <div class="mc-xp-box">
           <div class="mc-level-badge">
             ✨ XP Lv.<span id="mcXpLevel">1</span> (<span id="mcXpPoints">0</span> XP) · 🧟 Defeated: <span id="mcZombiesSlain">0</span>
           </div>
           <div style="font-size:0.75rem; color:#fde68a; font-weight:700;">
-            🎒 Total Loot: <span id="mcTotalLoot">0</span> items
+            🎒 Click Loot Below to Attack Mob! (<span id="mcTotalLoot">0</span> items)
           </div>
         </div>
       </div>
@@ -1587,15 +1970,21 @@
         </div>
 
         <div class="mc-battle-banner" id="mcBattleBanner">
-          ⚔️ Choose the right meaning so <strong>Armyere</strong> strikes the 僵尸 and wins Minecraft loot!
+          ⚔️ Answer right or <strong>click any 道具 in your Hotbar</strong> to damage/slay the mob!
         </div>
 
         <div class="mc-fighter" id="zombieFighter">
           <div class="mc-fighter-info right">
             <div class="mc-fighter-name" style="color:#86efac;" id="zombieNameText">僵尸 (Zombie)</div>
+            <div class="mob-hp-wrap" title="Mob Health Points (Reduce to 0 to instant-kill!)">
+              <div class="mob-hp-track">
+                <div class="mob-hp-fill" id="mobHpFill"></div>
+              </div>
+              <span class="mob-hp-text" id="mobHpText">100/100 HP</span>
+            </div>
             <div class="mc-fighter-sub" id="zombieActionText">Grrrr... 🧟</div>
           </div>
-          <div class="mc-avatar-box zombie-box">
+          <div class="mc-avatar-box zombie-box" id="zombieAvatarBox">
             <span id="zombieAvatar">🧟</span>
             <span class="mc-weapon-icon" id="zombieEffect">💥</span>
           </div>
@@ -1604,7 +1993,7 @@
 
       <!-- 9-Slot Minecraft Hotbar Inventory -->
       <div class="mc-hotbar-wrap">
-        <div class="mc-hotbar-title">🎒 Armyere's Minecraft Loot Hotbar (答对赢取物资 · 答错掉落物资/扣血)</div>
+        <div class="mc-hotbar-title" id="mcHotbarTitle">🎒 Click Owned 道具 to Use Skill: ⚔️Sword(-75HP &amp; Cut 2) · 🧨TNT(Instant Kill) · 🟢Emerald(-35HP &amp; Cut 1) · 🍎Apple(+3❤️)</div>
         <div class="mc-hotbar" id="mcHotbar"></div>
       </div>
     </section>
@@ -1637,23 +2026,68 @@
     <!-- Main Card -->
     <main class="quiz-card">
       <div id="quizActiveView">
+        <!-- Session Switcher Tabs: Session 1 (EN->CN) | Session 2 (CN->EN Choice) | Session 3 (Spelling Input) -->
+        <div class="session-tabs-bar" role="tablist" aria-label="Learning Sessions">
+          <button type="button" class="session-tab-btn active" id="sessionTabEnToCn" data-session="en_to_cn">
+            <span>🇬🇧 → 🇨🇳 Session 1: EN → CN (看英文选中文)</span>
+          </button>
+          <button type="button" class="session-tab-btn" id="sessionTabMemorize" data-session="cn_to_en">
+            <span>🇨🇳 → 🇬🇧 Session 2: CN → EN (看中文选英文)</span>
+          </button>
+          <button type="button" class="session-tab-btn" id="sessionTabSpelling" data-session="spelling">
+            <span>✍️ Session 3: Spelling (看中文默写拼写)</span>
+          </button>
+        </div>
+
         <!-- Flashed Word Box -->
         <div class="flash-stage" id="flashStage">
           <span class="word-index-tag" id="csvIdTag">#1</span>
-          <button type="button" class="speak-btn" id="speakBtn" title="Pronounce Word">
+          <button type="button" class="speak-btn" id="speakBtn" title="Pronounce English Word">
             🔊 Pronounce
           </button>
           <div class="flash-word" id="flashWord">shelf</div>
           <div class="flash-meta" id="flashMeta">n.</div>
+          <div class="item-clue-pill" id="itemCluePill" style="display:none;" title="Context Clue Mined by Item"></div>
         </div>
 
         <div class="prompt-hint">
-          <span>Select one of the 4 answers below, then click <strong>Confirm</strong>:</span>
+          <span id="promptInstructionText">Select one of the 4 answers below, then click <strong>Confirm</strong>:</span>
           <span id="selectionStatus">Not selected</span>
         </div>
 
-        <!-- 4 Choices -->
+        <!-- 4 Choices (Session 1 & Session 2) -->
         <div class="options-list" id="optionsContainer"></div>
+
+        <!-- Spelling Input Panel (Session 3: Covers/replaces the 4 Choices) -->
+        <div class="spelling-panel" id="spellingPanel">
+          <div class="spelling-top-row">
+            <div class="spelling-pattern-box">
+              <span class="spelling-pattern-label">🔤 Spelling Clue (字母提示):</span>
+              <span class="spelling-pattern-letters" id="spellingPatternText">s _ _ _ _</span>
+              <button type="button" class="hint-letter-btn" id="revealLetterBtn" title="Reveal one more letter">+1 Letter Hint (提示字母)</button>
+            </div>
+            <span style="font-size:0.75rem; font-weight:700; color:#1e40af;">⚡ Correct Spelling = +10 Bonus XP!</span>
+          </div>
+
+          <div class="spelling-input-row">
+            <input
+              type="text"
+              id="spellingInput"
+              class="spelling-input"
+              placeholder="Type the English word here (在此输入英文单词拼写)..."
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            />
+            <button type="button" class="spelling-check-btn" id="checkSpellingBtn">
+              ✓ Check Spelling (检查拼写)
+            </button>
+          </div>
+
+          <div class="spelling-feedback" id="spellingFeedback">
+            <span>💡 Tip: Press <strong>Enter</strong> to check your spelling, or click <strong>👀 Show Choices</strong> if you need multiple choice.</span>
+          </div>
+        </div>
 
         <!-- Confirm / Next Buttons -->
         <div class="action-row">
@@ -1759,6 +2193,8 @@
     let selectedOptionIndex = null;
     let isConfirmed = false;
     let optionMode = "cn"; // 'cn' | 'en' | 'both'
+    let sessionMode = "en_to_cn"; // 'en_to_cn' | 'cn_to_en'
+    let keepChoicesHidden = false;
 
     // History per question index so Prev/Next preserves state
     let questionStates = [];
@@ -1767,25 +2203,93 @@
     let streakCount = 0;
     let missedWords = [];
 
-    // Minecraft Game State for Armyere
+    // Minecraft Game State for Armyere (with Active Item Skills & Mob HP)
     const MC_LOOT_TABLE = [
-      { id: "emerald", icon: "🟢", name: "Emerald (绿宝石)" },
-      { id: "diamond", icon: "💎", name: "Diamond (钻石)" },
-      { id: "gold", icon: "🪙", name: "Gold Ingot (金锭)" },
-      { id: "apple", icon: "🍎", name: "Golden Apple (金苹果)" },
-      { id: "sword", icon: "⚔️", name: "Enchanted Sword (附魔钻石剑)" },
-      { id: "pickaxe", icon: "⛏️", name: "Diamond Pickaxe (钻石镐)" },
-      { id: "torch", icon: "🔥", name: "Redstone Torch (红石火把)" },
-      { id: "tnt", icon: "🧨", name: "TNT Block (TNT炸药)" },
-      { id: "chest", icon: "📦", name: "Ender Chest (末影箱)" }
+      {
+        id: "emerald",
+        icon: "🟢",
+        name: "Emerald (绿宝石)",
+        dmg: 35,
+        skillTitle: "Villager Scholar Trade (村民交易)",
+        desc: "Deal 35 DMG to mob & bribe a Villager to eliminate 1 wrong option!"
+      },
+      {
+        id: "diamond",
+        icon: "💎",
+        name: "Diamond (钻石)",
+        dmg: 40,
+        skillTitle: "Diamond Armor Shield (钻石护盾)",
+        desc: "Deal 40 DMG to mob & equip an Invincible Shield for this word!"
+      },
+      {
+        id: "gold",
+        icon: "🪙",
+        name: "Gold Ingot (金锭)",
+        dmg: 50,
+        skillTitle: "Piglin Gold Barrage (猪灵支援)",
+        desc: "Deal 50 DMG, eliminate 1 wrong option & grant 2× Double Loot/XP on kill!"
+      },
+      {
+        id: "apple",
+        icon: "🍎",
+        name: "Golden Apple (金苹果)",
+        dmg: 35,
+        skillTitle: "Enchanted Heal & Radiance (金苹果回血)",
+        desc: "Restore +3 ❤️ Hearts (up to 12 Golden Hearts) & blast mob for 35 DMG!"
+      },
+      {
+        id: "sword",
+        icon: "⚔️",
+        name: "Enchanted Sword (附魔钻石剑)",
+        dmg: 75,
+        skillTitle: "Sharpness V Heavy Slash (锋利V重斩)",
+        desc: "Deal 75 Heavy DMG to mob & slice away 2 wrong options at once!"
+      },
+      {
+        id: "pickaxe",
+        icon: "⛏️",
+        name: "Diamond Pickaxe (钻石镐)",
+        dmg: 50,
+        skillTitle: "Weakpoint Mine (破甲挖掘)",
+        desc: "Shatter 50 Mob HP, eliminate 1 wrong option & mine the Sample Sentence Clue!"
+      },
+      {
+        id: "torch",
+        icon: "🔥",
+        name: "Redstone Torch (红石火把)",
+        dmg: 45,
+        skillTitle: "Redstone Stun Shock (红石麻痹)",
+        desc: "Shock mob for 45 DMG, Stun 💫 it (0 counter-damage) & reveal Sentence Clue!"
+      },
+      {
+        id: "tnt",
+        icon: "🧨",
+        name: "TNT Block (TNT炸药)",
+        dmg: 999,
+        skillTitle: "Super TNT Detonation (TNT直接秒杀)",
+        desc: "BOOM! Instantly reduces Mob HP to 0, slays the mob & auto-wins the question!"
+      },
+      {
+        id: "chest",
+        icon: "📦",
+        name: "Ender Chest (末影箱)",
+        dmg: 50,
+        skillTitle: "Ender Mystery Jackpot (末影盲盒)",
+        desc: "Fire a 50 DMG Ender Beam & summon 2 random high-tier items (TNT/Sword/Apple)!"
+      }
     ];
 
     const MC_MOBS = [
-      { name: "僵尸 (Zombie)", avatar: "🧟", sound: "Grrrr... 🧟" },
-      { name: "苦力怕 (Creeper)", avatar: "🟩", sound: "Tsssss... 💣" },
-      { name: "骷髅射手 (Skeleton)", avatar: "💀", sound: "Clack-clack! 🏹" },
-      { name: "末影人 (Enderman)", avatar: "👾", sound: "Vwoop! 🔮" },
-      { name: "僵尸猪灵 (Zombified Piglin)", avatar: "🐗", sound: "Oink-grrr! 🪓" }
+      { name: "僵尸 (Zombie)", avatar: "🧟", sound: "Grrrr... 🧟", hp: 100 },
+      { name: "苦力怕 (Creeper)", avatar: "🟩", sound: "Tsssss... 💣", hp: 100 },
+      { name: "骷髅射手 (Skeleton)", avatar: "💀", sound: "Clack-clack! 🏹", hp: 100 },
+      { name: "末影人 (Enderman)", avatar: "👾", sound: "Vwoop! 🔮", hp: 110 },
+      { name: "末影龙 (Ender Dragon)", avatar: "🐉", sound: "ROAAAR!! 🔥", hp: 150, isBoss: true },
+      { name: "僵尸猪灵 (Zombified Piglin)", avatar: "🐗", sound: "Oink-grrr! 🪓", hp: 100 },
+      { name: "烈焰人 (Blaze)", avatar: "🔥", sound: "Whoosh-crackle! ☄️", hp: 110 },
+      { name: "女巫 (Witch)", avatar: "🧙‍♀️", sound: "Hee-hee! 🧪", hp: 100 },
+      { name: "守卫者 (Elder Guardian)", avatar: "🐡", sound: "Zzzap! 🌊", hp: 110 },
+      { name: "凋灵王 (Wither Boss)", avatar: "☠️", sound: "WITHER STORM!! 💥", hp: 160, isBoss: true }
     ];
 
     let mcHealth = 10;
@@ -1802,10 +2306,15 @@
       mcZombiesSlain = 0;
       mcInventory = {};
       MC_LOOT_TABLE.forEach(item => { mcInventory[item.id] = 0; });
+      // Starter Adventurer Kit so Armyere can use 道具 right from Word #1!
+      mcInventory.emerald = 1;
+      mcInventory.sword = 1;
+      mcInventory.pickaxe = 1;
+      mcInventory.tnt = 1;
       lastChangedSlotIndex = -1;
       lastChangeType = null;
       renderMinecraftHud();
-      setBattleBanner("⚔️ Choose the right meaning so <strong>Armyere</strong> strikes the 僵尸 and wins Minecraft loot!", "neutral");
+      setBattleBanner("⚔️ Answer right to strike, or <strong>click any glowing 道具 in your Hotbar</strong> to blast the mob!", "neutral");
     }
 
     function getArmyereRank(xp) {
@@ -1816,14 +2325,59 @@
       return "[Wood Crafter]";
     }
 
+    function getCurrentMobState() {
+      if (!questionStates || !questionStates[currentIndex]) return null;
+      return questionStates[currentIndex];
+    }
+
+    function renderMobHealthUI() {
+      const state = getCurrentMobState();
+      if (!state) return;
+      const fillEl = document.getElementById("mobHpFill");
+      const textEl = document.getElementById("mobHpText");
+      const buffsEl = document.getElementById("mcPlayerBuffs");
+
+      const pct = state.mobMaxHp > 0 ? Math.max(0, Math.round((state.mobHp / state.mobMaxHp) * 100)) : 0;
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+        fillEl.classList.toggle("low", pct <= 40);
+      }
+      if (textEl) {
+        textEl.textContent = `${state.mobHp}/${state.mobMaxHp} HP`;
+      }
+
+      if (buffsEl) {
+        const badges = [];
+        if (state.shieldActive) badges.push('<span class="buff-pill" title="Diamond Shield Active: Immune to damage on this word">🛡️ Shielded</span>');
+        if (state.mobStunned) badges.push('<span class="buff-pill" title="Mob Stunned: Cannot counter-attack">💫 Mob Stunned</span>');
+        if (state.doubleLoot) badges.push('<span class="buff-pill" title="Piglin Buff: 2× Double Loot & XP on kill">✨ 2× Loot</span>');
+        buffsEl.innerHTML = badges.join("");
+      }
+    }
+
+    function showMobDamagePopup(text, bg = "#dc2626") {
+      const box = document.getElementById("zombieAvatarBox");
+      if (!box) return;
+      const old = box.querySelector(".dmg-popup");
+      if (old) old.remove();
+      const pop = document.createElement("div");
+      pop.className = "dmg-popup";
+      pop.style.background = bg;
+      pop.textContent = text;
+      box.appendChild(pop);
+      setTimeout(() => { if (pop.parentNode) pop.remove(); }, 850);
+    }
+
     function renderMinecraftHud() {
-      // Hearts
+      // Hearts (supports overheal Golden Hearts up to 12)
       const heartsRow = document.getElementById("mcHeartsRow");
       if (heartsRow) {
+        const displayMax = Math.max(MC_MAX_HEALTH, mcHealth);
         let heartsHtml = "";
-        for (let i = 0; i < MC_MAX_HEALTH; i++) {
+        for (let i = 0; i < displayMax; i++) {
           const isLost = i >= mcHealth;
-          heartsHtml += `<span class="mc-heart ${isLost ? "lost" : ""}">❤️</span>`;
+          const icon = i >= MC_MAX_HEALTH ? "💛" : "❤️";
+          heartsHtml += `<span class="mc-heart ${isLost ? "lost" : ""}">${icon}</span>`;
         }
         heartsRow.innerHTML = heartsHtml;
       }
@@ -1838,23 +2392,50 @@
       const totalItems = Object.values(mcInventory).reduce((a, b) => a + b, 0);
       document.getElementById("mcTotalLoot").textContent = totalItems;
 
-      // 9-Slot Hotbar
+      // 9-Slot Interactive Hotbar
       const hotbarEl = document.getElementById("mcHotbar");
+      const hotbarTitleEl = document.getElementById("mcHotbarTitle");
       if (hotbarEl) {
         hotbarEl.innerHTML = MC_LOOT_TABLE.map((item, idx) => {
           const count = mcInventory[item.id] || 0;
+          const canUse = count > 0 && !isConfirmed;
           let extraClass = count > 0 ? "has-item" : "";
+          if (canUse) extraClass += " usable";
           if (idx === lastChangedSlotIndex) {
             extraClass += lastChangeType === "win" ? " slot-pop" : " slot-drop";
           }
+          const tooltip = count > 0
+            ? `${item.name} (×${count}) — Click to use: ${item.desc}`
+            : `${item.name} (0 owned) — Skill: ${item.desc}`;
           return `
-            <div class="mc-slot ${extraClass}" title="${item.name}: ${count}">
+            <div class="mc-slot ${extraClass}" data-item-id="${item.id}" data-slot-idx="${idx}" title="${tooltip}">
+              ${canUse ? `<span class="mc-slot-use-tag">USE</span>` : ""}
               <span class="mc-slot-icon" style="opacity:${count > 0 ? 1 : 0.28}">${item.icon}</span>
               ${count > 0 ? `<span class="mc-slot-count">×${count}</span>` : ""}
             </div>
           `;
         }).join("");
+
+        hotbarEl.querySelectorAll(".mc-slot").forEach(slotEl => {
+          const itemId = slotEl.getAttribute("data-item-id");
+          const itemObj = MC_LOOT_TABLE.find(it => it.id === itemId);
+          slotEl.addEventListener("mouseenter", () => {
+            if (hotbarTitleEl && itemObj) {
+              const cnt = mcInventory[itemId] || 0;
+              hotbarTitleEl.innerHTML = `${itemObj.icon} <strong>${itemObj.name}</strong> (×${cnt}): ${itemObj.desc}`;
+            }
+          });
+          slotEl.addEventListener("mouseleave", () => {
+            if (hotbarTitleEl) {
+              hotbarTitleEl.innerHTML = `🎒 Click Owned 道具 to Use Skill: ⚔️Sword(-75HP &amp; Cut 2) · 🧨TNT(Instant Kill) · 🟢Emerald(-35HP &amp; Cut 1) · 🍎Apple(+3❤️)`;
+            }
+          });
+          slotEl.addEventListener("click", () => {
+            useHotbarItem(itemId);
+          });
+        });
       }
+      renderMobHealthUI();
     }
 
     function setBattleBanner(htmlText, mode) {
@@ -1868,20 +2449,175 @@
 
     function updateMobForQuestion(qIndex) {
       const mob = MC_MOBS[qIndex % MC_MOBS.length];
-      document.getElementById("zombieNameText").textContent = mob.name;
+      const state = questionStates[qIndex];
+      const nameEl = document.getElementById("zombieNameText");
+      if (nameEl) {
+        nameEl.innerHTML = (mob.isBoss ? `<span class="boss-tag">👑 BOSS</span>` : "") + mob.name;
+      }
       document.getElementById("zombieAvatar").textContent = mob.avatar;
-      document.getElementById("zombieActionText").textContent = mob.sound;
-      document.getElementById("zombieEffect").textContent = "💥";
+      document.getElementById("zombieActionText").textContent = state && state.mobHp === 0
+        ? "Defeated! 💨"
+        : (state && state.mobStunned ? "Stunned! 💫" : mob.sound);
+      document.getElementById("zombieEffect").textContent = state && state.mobStunned ? "💫" : (mob.isBoss ? "🔥" : "💥");
       document.getElementById("armyereActionText").textContent = "Ready to strike!";
+      renderMobHealthUI();
     }
 
-    function triggerMinecraftReward(wordObj) {
+    function eliminateWrongOptions(countToEliminate, sourceLabel) {
+      const q = activeQuestions[currentIndex];
+      const state = questionStates[currentIndex];
+      if (!q || !state) return 0;
+
+      const availableWrongIndices = [0, 1, 2, 3].filter(
+        idx => idx !== q.correctIndex && !state.eliminatedIndices.includes(idx)
+      );
+      const shuffledWrong = shuffleArray(availableWrongIndices);
+      const picked = shuffledWrong.slice(0, countToEliminate);
+
+      picked.forEach(idx => {
+        state.eliminatedIndices.push(idx);
+        state.eliminatedBy[idx] = sourceLabel;
+        if (selectedOptionIndex === idx) {
+          selectedOptionIndex = null;
+          state.selectedOptionIndex = null;
+        }
+      });
+
+      // If all 3 wrong options have been eliminated, auto-select the remaining correct option!
+      if (state.eliminatedIndices.length >= 3 && selectedOptionIndex === null) {
+        selectedOptionIndex = q.correctIndex;
+        state.selectedOptionIndex = q.correctIndex;
+      }
+      return picked.length;
+    }
+
+    function useHotbarItem(itemId) {
+      if (isConfirmed) {
+        setBattleBanner("ℹ️ This mob is already finished! Click <strong>Next Word →</strong> to fight the next mob.", "neutral");
+        return;
+      }
+      const count = mcInventory[itemId] || 0;
+      if (count <= 0) {
+        const emptyItem = MC_LOOT_TABLE.find(it => it.id === itemId);
+        setBattleBanner(`⚠️ No <strong>${emptyItem ? emptyItem.icon + " " + emptyItem.name : "item"}</strong> left! Answer words correctly to loot more.`, "neutral");
+        return;
+      }
+
+      const itemIdx = MC_LOOT_TABLE.findIndex(it => it.id === itemId);
+      const item = MC_LOOT_TABLE[itemIdx];
+      const q = activeQuestions[currentIndex];
+      const state = questionStates[currentIndex];
+      const mob = MC_MOBS[currentIndex % MC_MOBS.length];
+
+      // Consume 1 item
+      mcInventory[itemId]--;
+      lastChangedSlotIndex = itemIdx;
+      lastChangeType = "win";
+
+      // Animate Armyere using weapon/item
+      document.getElementById("armyereWeapon").textContent = item.icon;
+      const armyereEl = document.getElementById("armyereFighter");
+      const zombieEl = document.getElementById("zombieFighter");
+      armyereEl.classList.remove("anim-attack-right");
+      zombieEl.classList.remove("anim-hurt");
+      void armyereEl.offsetWidth;
+      armyereEl.classList.add("anim-attack-right");
+      zombieEl.classList.add("anim-hurt");
+
+      let effectDetails = [];
+      let dealtDmg = item.dmg;
+
+      if (itemId === "emerald") {
+        const cut = eliminateWrongOptions(1, "🟢 Villager");
+        if (cut > 0) effectDetails.push(`eliminated <strong>${cut} wrong option</strong>`);
+      } else if (itemId === "diamond") {
+        state.shieldActive = true;
+        effectDetails.push(`equipped <strong>🛡️ Invincible Diamond Shield</strong>`);
+      } else if (itemId === "gold") {
+        const cut = eliminateWrongOptions(1, "🪙 Piglin");
+        state.doubleLoot = true;
+        if (cut > 0) effectDetails.push(`cut <strong>1 wrong option</strong>`);
+        effectDetails.push(`activated <strong>✨ 2× Double Loot &amp; XP</strong>`);
+      } else if (itemId === "apple") {
+        const beforeHp = mcHealth;
+        mcHealth = Math.min(MC_MAX_HEALTH + 2, mcHealth + 3);
+        const healed = mcHealth - beforeHp;
+        effectDetails.push(`healed <strong>+${healed} ❤️ Hearts</strong> (now ${mcHealth} ❤️)`);
+      } else if (itemId === "sword") {
+        const cut = eliminateWrongOptions(2, "⚔️ Sharpness V");
+        if (cut > 0) effectDetails.push(`sliced away <strong>${cut} wrong options</strong>`);
+      } else if (itemId === "pickaxe") {
+        const cut = eliminateWrongOptions(1, "⛏️ Pickaxe");
+        state.clueRevealed = true;
+        if (cut > 0) effectDetails.push(`mined away <strong>1 wrong option</strong>`);
+        effectDetails.push(`dug up <strong>💬 Sentence Clue</strong>`);
+      } else if (itemId === "torch") {
+        state.mobStunned = true;
+        state.clueRevealed = true;
+        effectDetails.push(`<strong>💫 Stunned mob</strong> (0 counter-damage) &amp; lit up <strong>💬 Sentence Clue</strong>`);
+      } else if (itemId === "tnt") {
+        dealtDmg = state.mobHp; // Instant kill
+        effectDetails.push(`<strong>💥 BOOM! Instant Detonation!</strong>`);
+      } else if (itemId === "chest") {
+        const highTierPool = ["tnt", "sword", "apple", "gold", "diamond"];
+        const pick1 = highTierPool[Math.floor(Math.random() * highTierPool.length)];
+        const pick2 = highTierPool[Math.floor(Math.random() * highTierPool.length)];
+        mcInventory[pick1] = (mcInventory[pick1] || 0) + 1;
+        mcInventory[pick2] = (mcInventory[pick2] || 0) + 1;
+        const it1 = MC_LOOT_TABLE.find(x => x.id === pick1);
+        const it2 = MC_LOOT_TABLE.find(x => x.id === pick2);
+        effectDetails.push(`warped in <strong>${it1.icon} ${it1.name.split(" ")[0]} + ${it2.icon} ${it2.name.split(" ")[0]}</strong>`);
+      }
+
+      // Apply damage to Mob HP
+      const actualDmg = Math.min(state.mobHp, dealtDmg);
+      state.mobHp = Math.max(0, state.mobHp - dealtDmg);
+
+      showMobDamagePopup(itemId === "tnt" ? `🧨 BOOM! -${actualDmg} HP` : `-${actualDmg} HP ${item.icon}`);
+      document.getElementById("armyereActionText").textContent = `Used ${item.icon} ${item.skillTitle.split(" (")[0]}!`;
+
+      // Did the item reduce the Mob's HP to 0? -> Direct Kill!
+      if (state.mobHp <= 0) {
+        selectedOptionIndex = q.correctIndex;
+        state.selectedOptionIndex = q.correctIndex;
+        state.isConfirmed = true;
+        isConfirmed = true;
+        state.isCorrect = true;
+        correctCount++;
+        streakCount++;
+        state.lootMessage = triggerMinecraftReward(q.wordObj, item, mob);
+        renderCurrentQuestion(false);
+        return;
+      }
+
+      document.getElementById("zombieActionText").textContent = state.mobStunned
+        ? `Stunned! (${state.mobHp} HP left) 💫`
+        : `Weakened! (${state.mobHp} HP left) 💢`;
+
+      setBattleBanner(
+        `${item.icon} Used <strong>${item.name}</strong>! Dealt <strong>-${actualDmg} HP</strong> to ${mob.name} (${state.mobHp}/${state.mobMaxHp} HP left)${effectDetails.length ? " · " + effectDetails.join(" + ") : ""}!`,
+        "win"
+      );
+
+      renderMinecraftHud();
+      renderCurrentQuestion(false);
+    }
+
+    function triggerMinecraftReward(wordObj, killedByItem = null, mobObj = null) {
+      const state = questionStates[currentIndex];
+      const mob = mobObj || MC_MOBS[currentIndex % MC_MOBS.length];
+      state.mobHp = 0;
+
       // Pick a deterministic or streak-boosted loot item
       const slotIdx = (wordObj.id + streakCount) % MC_LOOT_TABLE.length;
       const rewardItem = MC_LOOT_TABLE[slotIdx];
-      const bonusCount = streakCount >= 3 ? 2 : 1;
+      let bonusCount = streakCount >= 3 ? 2 : 1;
+      if (mob.isBoss) bonusCount += 1;
+      if (state && state.doubleLoot) bonusCount *= 2;
+
       mcInventory[rewardItem.id] = (mcInventory[rewardItem.id] || 0) + bonusCount;
-      mcXp += streakCount >= 3 ? 25 : 15;
+      let xpGain = (streakCount >= 3 ? 25 : 15) * (state && state.doubleLoot ? 2 : 1) + (mob.isBoss ? 25 : 0);
+      mcXp += xpGain;
       mcZombiesSlain++;
 
       // Heal 1 heart on a 3-streak if hurt
@@ -1904,34 +2640,57 @@
       armyereEl.classList.add("anim-attack-right");
       zombieEl.classList.add("anim-hurt");
 
-      document.getElementById("armyereActionText").textContent = `Critical Hit! (${streakCount}🔥)`;
+      document.getElementById("armyereActionText").textContent = killedByItem
+        ? `${killedByItem.icon} Slain by Item! (${streakCount}🔥)`
+        : `Critical Hit! (${streakCount}🔥)`;
       document.getElementById("zombieActionText").textContent = "Defeated! 💨";
       document.getElementById("zombieEffect").textContent = "💫";
 
+      const killPrefix = killedByItem
+        ? `💥 <strong>${killedByItem.icon} ${killedByItem.name}</strong> directly slayed <strong>${mob.name}</strong> (0 HP)!`
+        : `🎉 <strong>Armyere</strong> slayed <strong>${mob.name}</strong>!`;
+
       setBattleBanner(
-        `🎉 <strong>Armyere</strong> slayed the 僵尸! Won <strong>${rewardItem.icon} ${rewardItem.name} ×${bonusCount}</strong>${healMsg}`,
+        `${killPrefix} Won <strong>${rewardItem.icon} ${rewardItem.name} ×${bonusCount}</strong> (+${xpGain} XP)${healMsg}`,
         "win"
       );
 
-      return `🎁 Loot Won: ${rewardItem.icon} ${rewardItem.name} ×${bonusCount}`;
+      return `${killedByItem ? `💥 Slain with ${killedByItem.icon} · ` : ""}🎁 Loot Won: ${rewardItem.icon} ${rewardItem.name} ×${bonusCount}`;
     }
 
     function triggerMinecraftPenalty() {
+      const state = questionStates[currentIndex];
+      const mob = MC_MOBS[currentIndex % MC_MOBS.length];
+
+      // Check if Diamond Shield or Redstone Stun protects Armyere!
+      if (state && (state.shieldActive || state.mobStunned)) {
+        const reason = state.shieldActive ? "🛡️ Diamond Shield blocked all damage & item loss!" : "💫 Stunned mob couldn't counter-attack!";
+        renderMinecraftHud();
+        setBattleBanner(`🛡️ <strong>Protected!</strong> Answer was wrong, but ${reason}`, "neutral");
+        return reason;
+      }
+
+      // If mob was already weakened below 50% HP by items, it only scratches Armyere without dropping items!
+      const isWeakened = state && state.mobHp <= state.mobMaxHp * 0.5;
+
       // Lose 1 Heart (auto-respawn at 10 hearts if reaches 0 so quiz never locks)
       mcHealth = Math.max(0, mcHealth - 1);
 
-      // Check if Armyere has any item in inventory to drop
       const ownedSlots = MC_LOOT_TABLE
         .map((item, idx) => ({ item, idx, count: mcInventory[item.id] || 0 }))
         .filter(entry => entry.count > 0);
 
       let lostMsg = "";
-      if (ownedSlots.length > 0) {
+      if (!isWeakened && ownedSlots.length > 0) {
         const chosen = ownedSlots[Math.floor(Math.random() * ownedSlots.length)];
         mcInventory[chosen.item.id]--;
         lastChangedSlotIndex = chosen.idx;
         lastChangeType = "lose";
         lostMsg = `Lost <strong>❤️ 1 Heart</strong> &amp; dropped <strong>${chosen.item.icon} ${chosen.item.name} ×1</strong>!`;
+      } else if (isWeakened) {
+        lastChangedSlotIndex = -1;
+        lastChangeType = "lose";
+        lostMsg = `Lost <strong>❤️ 1 Heart</strong> (Weakened mob couldn't steal your loot!)`;
       } else {
         lastChangedSlotIndex = -1;
         lastChangeType = "lose";
@@ -1955,11 +2714,11 @@
       armyereEl.classList.add("anim-hurt");
 
       document.getElementById("armyereActionText").textContent = "Ouch! Took damage 💔";
-      document.getElementById("zombieActionText").textContent = "Zombie attacked! 🧟";
+      document.getElementById("zombieActionText").textContent = `${mob.name} attacked!`;
       document.getElementById("zombieEffect").textContent = "💢";
 
       setBattleBanner(
-        `💥 <strong>僵尸</strong> counter-attacked <strong>Armyere</strong>! ${lostMsg}`,
+        `💥 <strong>${mob.name}</strong> counter-attacked <strong>Armyere</strong>! ${lostMsg}`,
         "lose"
       );
 
@@ -1985,6 +2744,17 @@
     const speakBtn = document.getElementById("speakBtn");
     const flashWord = document.getElementById("flashWord");
     const flashMeta = document.getElementById("flashMeta");
+    const itemCluePill = document.getElementById("itemCluePill");
+    const promptInstructionText = document.getElementById("promptInstructionText");
+    const spellingPanel = document.getElementById("spellingPanel");
+    const spellingPatternText = document.getElementById("spellingPatternText");
+    const revealLetterBtn = document.getElementById("revealLetterBtn");
+    const spellingInput = document.getElementById("spellingInput");
+    const checkSpellingBtn = document.getElementById("checkSpellingBtn");
+    const spellingFeedback = document.getElementById("spellingFeedback");
+    const sessionTabEnToCn = document.getElementById("sessionTabEnToCn");
+    const sessionTabMemorize = document.getElementById("sessionTabMemorize");
+    const sessionTabSpelling = document.getElementById("sessionTabSpelling");
     const selectionStatus = document.getElementById("selectionStatus");
     const optionsContainer = document.getElementById("optionsContainer");
     const prevBtn = document.getElementById("prevBtn");
@@ -2048,8 +2818,12 @@
       return { options, correctIndex };
     }
 
-    function initQuiz(wordList, labelText = null) {
-      activeQuestions = wordList.map(word => {
+    // Per-session independent randomized state so Session 1, Session 2, and Session 3 each have their own random order
+    let sessionBuckets = {};
+
+    function createSessionBucket(wordList) {
+      const randomizedWords = shuffleArray(wordList);
+      const questions = randomizedWords.map(word => {
         const { options, correctIndex } = buildQuestionOptions(word, fullPool);
         return {
           wordObj: word,
@@ -2058,18 +2832,76 @@
         };
       });
 
-      questionStates = activeQuestions.map(() => ({
-        selectedOptionIndex: null,
-        isConfirmed: false,
-        isCorrect: null
-      }));
+      const states = questions.map((_, idx) => {
+        const mob = MC_MOBS[idx % MC_MOBS.length];
+        return {
+          selectedOptionIndex: null,
+          isConfirmed: false,
+          isCorrect: null,
+          mobHp: mob.hp,
+          mobMaxHp: mob.hp,
+          eliminatedIndices: [],
+          eliminatedBy: {},
+          shieldActive: false,
+          mobStunned: false,
+          doubleLoot: false,
+          clueRevealed: false,
+          choicesHidden: keepChoicesHidden,
+          revealedLettersCount: 1,
+          typedSpelling: "",
+          answeredViaSpelling: false
+        };
+      });
 
-      currentIndex = 0;
-      correctCount = 0;
-      wrongCount = 0;
-      streakCount = 0;
-      missedWords = [];
-      initMinecraftState();
+      return {
+        activeQuestions: questions,
+        questionStates: states,
+        currentIndex: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        streakCount: 0,
+        missedWords: []
+      };
+    }
+
+    function saveCurrentSessionBucket() {
+      if (!sessionBuckets[sessionMode]) return;
+      sessionBuckets[sessionMode] = {
+        activeQuestions,
+        questionStates,
+        currentIndex,
+        correctCount,
+        wrongCount,
+        streakCount,
+        missedWords
+      };
+    }
+
+    function loadSessionBucket(modeKey) {
+      const bucket = sessionBuckets[modeKey];
+      activeQuestions = bucket.activeQuestions;
+      questionStates = bucket.questionStates;
+      currentIndex = bucket.currentIndex;
+      correctCount = bucket.correctCount;
+      wrongCount = bucket.wrongCount;
+      streakCount = bucket.streakCount;
+      missedWords = bucket.missedWords;
+    }
+
+    function initQuiz(wordList, labelText = null, resetAllSessions = true) {
+      if (resetAllSessions) {
+        // Generate 3 independently shuffled word orders for Session 1, Session 2, and Session 3
+        sessionBuckets = {
+          en_to_cn: createSessionBucket(wordList),
+          cn_to_en: createSessionBucket(wordList),
+          spelling: createSessionBucket(wordList)
+        };
+        initMinecraftState();
+      } else {
+        sessionBuckets[sessionMode] = createSessionBucket(wordList);
+      }
+
+      loadSessionBucket(sessionMode);
 
       if (labelText) {
         deckBadge.textContent = labelText;
@@ -2093,15 +2925,57 @@
       progressBar.style.width = `${pct}%`;
     }
 
-    function renderOptionInnerHtml(optWord) {
+    function maskWordInSentence(sentence, targetWord) {
+      if (!sentence || !targetWord) return sentence || "";
+      const escaped = targetWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "gi");
+      return sentence.replace(regex, "_____");
+    }
+
+    function buildSpellingPattern(wordStr, revealCount = 1) {
+      let nonSpaceIdx = 0;
+      const chars = [];
+      for (let i = 0; i < wordStr.length; i++) {
+        const ch = wordStr[i];
+        if (ch === " " || ch === "-") {
+          chars.push(ch === " " ? "   " : "-");
+        } else {
+          if (nonSpaceIdx < revealCount) {
+            chars.push(ch);
+          } else {
+            chars.push("_");
+          }
+          nonSpaceIdx++;
+        }
+      }
+      const totalLetters = wordStr.replace(/[\s-]/g, "").length;
+      return `${ chars.join(" ") } (${totalLetters} letters)`;
+    }
+
+    function renderOptionInnerHtml(optWord, elimLabel = null) {
+      const badgeHtml = elimLabel ? `<span class="elim-badge">💥 Cut by ${escapeHtml(elimLabel)}</span>` : "";
+      if (sessionMode === "cn_to_en") {
+        const enWord = escapeHtml(optWord.word);
+        const posMeta = escapeHtml(optWord.meta || "");
+        const defHint = optionMode === "both"
+          ? `<div class="option-en">${escapeHtml(shortenText(optWord.defOnly || optWord.en, 95))}</div>`
+          : "";
+        return `
+          <div class="option-cn" style="font-size:1.05rem; font-weight:800; color:#0f172a;">
+            ${enWord} <span style="font-size:0.76rem; color:#2563eb; font-weight:700;">[${posMeta}]</span>${badgeHtml}
+          </div>
+          ${defHint}
+        `;
+      }
+
       const cnShort = escapeHtml(optWord.cn);
       const enShort = escapeHtml(shortenText(optWord.en, 130));
       if (optionMode === "cn") {
-        return `<div class="option-cn">${cnShort}</div>`;
+        return `<div class="option-cn">${cnShort}${badgeHtml}</div>`;
       } else if (optionMode === "en") {
-        return `<div class="option-cn" style="font-weight:600; font-size:0.95rem;">${enShort}</div>`;
+        return `<div class="option-cn" style="font-weight:600; font-size:0.95rem;">${enShort}${badgeHtml}</div>`;
       } else {
-        return `<div class="option-cn">${cnShort}</div><div class="option-en">${enShort}</div>`;
+        return `<div class="option-cn">${cnShort}${badgeHtml}</div><div class="option-en">${enShort}</div>`;
       }
     }
 
@@ -2117,12 +2991,64 @@
         flashStage.style.animation = "flashIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)";
       }
 
-      if (!isConfirmed) {
-        updateMobForQuestion(currentIndex);
-      }
+      updateMobForQuestion(currentIndex);
+      renderMinecraftHud();
+
       csvIdTag.textContent = `#${q.wordObj.id}`;
-      flashWord.textContent = q.wordObj.word;
-      flashMeta.textContent = q.wordObj.meta || "Oxford 3000";
+      flashMeta.textContent = q.wordObj.meta || "vocab";
+
+      const isSpellingSession = sessionMode === "spelling";
+
+      // Session 1 (EN -> CN) | Session 2 (CN -> EN Choice) | Session 3 (Spelling)
+      if (sessionMode === "en_to_cn") {
+        flashWord.textContent = q.wordObj.word;
+        promptInstructionText.innerHTML = `Select one of the 4 meanings below, then click <strong>Confirm</strong>:`;
+      } else if (sessionMode === "cn_to_en") {
+        flashWord.textContent = q.wordObj.cn;
+        promptInstructionText.innerHTML = `🇨🇳 → 🇬🇧 Pick the matching <strong>English word</strong> from the 4 choices below:`;
+      } else {
+        flashWord.textContent = q.wordObj.cn;
+        promptInstructionText.innerHTML = `✍️ <strong>Session 3 Spelling:</strong> Type the English word for "<strong>${escapeHtml(q.wordObj.cn)}</strong>" below:`;
+      }
+
+      if (itemCluePill) {
+        if (state.clueRevealed && q.wordObj.sample) {
+          itemCluePill.style.display = "inline-block";
+          const displaySentence = (sessionMode !== "en_to_cn") && !isConfirmed
+            ? maskWordInSentence(q.wordObj.sample, q.wordObj.word)
+            : q.wordObj.sample;
+          itemCluePill.textContent = `💬 "${displaySentence}"`;
+          itemCluePill.title = `Example Sentence Clue: ${displaySentence}`;
+        } else {
+          itemCluePill.style.display = "none";
+        }
+      }
+
+      // Render Multiple Choice (Session 1 & 2) vs Spelling Box covering the 4 choices (Session 3)
+      if (isSpellingSession) {
+        optionsContainer.classList.add("hidden-choices");
+        spellingPanel.classList.add("active");
+        spellingPatternText.textContent = buildSpellingPattern(q.wordObj.word, state.revealedLettersCount || 1);
+        spellingInput.value = state.typedSpelling || "";
+        spellingInput.disabled = isConfirmed;
+        checkSpellingBtn.disabled = isConfirmed || !(state.typedSpelling || "").trim();
+        revealLetterBtn.disabled = isConfirmed;
+
+        spellingInput.classList.remove("correct-spell", "wrong-spell");
+        if (isConfirmed) {
+          spellingInput.classList.add(state.isCorrect ? "correct-spell" : "wrong-spell");
+          if (state.isCorrect) {
+            spellingFeedback.innerHTML = `<span style="color:#15803d;">🎯 Awesome! You spelled <strong>"${escapeHtml(q.wordObj.word)}"</strong> correctly!</span>`;
+          } else {
+            spellingFeedback.innerHTML = `<span style="color:#b91c1c;">❌ You typed <strong>"${escapeHtml(state.typedSpelling || "(blank)")}"</strong> · Correct spelling: <strong style="color:#15803d; font-size:0.95rem;">${escapeHtml(q.wordObj.word)}</strong></span>`;
+          }
+        } else {
+          spellingFeedback.innerHTML = `<span>💡 Tip: Type the English word and press <strong>Enter</strong> or click <strong>✓ Check Spelling</strong> (click <strong>🔊 Pronounce</strong> to hear it).</span>`;
+        }
+      } else {
+        optionsContainer.classList.remove("hidden-choices");
+        spellingPanel.classList.remove("active");
+      }
 
       const letters = ["A", "B", "C", "D"];
       optionsContainer.innerHTML = "";
@@ -2131,20 +3057,27 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-card";
+        const isEliminated = state.eliminatedIndices && state.eliminatedIndices.includes(idx);
+        const elimLabel = isEliminated ? state.eliminatedBy[idx] : null;
+
         if (isConfirmed) {
           btn.classList.add("locked");
           if (idx === q.correctIndex) {
             btn.classList.add("correct");
           } else if (idx === selectedOptionIndex && selectedOptionIndex !== q.correctIndex) {
             btn.classList.add("wrong");
+          } else if (isEliminated) {
+            btn.classList.add("eliminated");
           }
+        } else if (isEliminated) {
+          btn.classList.add("eliminated");
         } else if (idx === selectedOptionIndex) {
           btn.classList.add("selected");
         }
 
         btn.innerHTML = `
           <span class="option-letter">${letters[idx]}</span>
-          <div class="option-content">${renderOptionInnerHtml(opt)}</div>
+          <div class="option-content">${renderOptionInnerHtml(opt, elimLabel)}</div>
         `;
 
         btn.addEventListener("click", () => handleSelectOption(idx));
@@ -2156,11 +3089,19 @@
       if (!isConfirmed) {
         revealPanel.style.display = "none";
         confirmOrNextBtn.classList.remove("next-mode");
-        confirmOrNextBtn.textContent = "✓ Confirm Answer (确认提交)";
-        confirmOrNextBtn.disabled = selectedOptionIndex === null;
-        selectionStatus.textContent = selectedOptionIndex === null
-          ? "Not selected"
-          : `Selected Option ${letters[selectedOptionIndex]}`;
+        if (isSpellingSession) {
+          confirmOrNextBtn.textContent = "✓ Check Spelling Answer (检查拼写提交)";
+          confirmOrNextBtn.disabled = !(state.typedSpelling || "").trim();
+          selectionStatus.textContent = (state.typedSpelling || "").trim()
+            ? `Typed: "${state.typedSpelling.trim()}"`
+            : "Waiting for spelling...";
+        } else {
+          confirmOrNextBtn.textContent = "✓ Confirm Answer (确认提交)";
+          confirmOrNextBtn.disabled = selectedOptionIndex === null;
+          selectionStatus.textContent = selectedOptionIndex === null
+            ? "Select one of the 4 choices"
+            : `Selected Option ${letters[selectedOptionIndex]}`;
+        }
       } else {
         showRevealPanel(q, state.isCorrect);
         confirmOrNextBtn.classList.add("next-mode");
@@ -2168,7 +3109,7 @@
         confirmOrNextBtn.textContent = currentIndex === activeQuestions.length - 1
           ? "🏁 View Final Results (查看结果)"
           : "Next Word → (下一个单词)";
-        selectionStatus.textContent = state.isCorrect ? "Answered Correctly" : "Answered Incorrectly";
+        selectionStatus.textContent = state.isCorrect ? "Mob Slain! Answered Correctly" : "Answered Incorrectly";
       }
 
       updateScoreStrip();
@@ -2176,25 +3117,52 @@
 
     function handleSelectOption(idx) {
       if (isConfirmed) return;
+      if (sessionMode === "spelling") return;
+      const state = questionStates[currentIndex];
+      if (state.eliminatedIndices && state.eliminatedIndices.includes(idx)) return;
       selectedOptionIndex = idx;
-      questionStates[currentIndex].selectedOptionIndex = idx;
+      state.selectedOptionIndex = idx;
       renderCurrentQuestion(false);
+    }
+
+    function normalizeSpelling(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
     }
 
     function handleConfirmOrNext() {
       if (!isConfirmed) {
-        if (selectedOptionIndex === null) return;
         const q = activeQuestions[currentIndex];
         const state = questionStates[currentIndex];
+
+        let isRight = false;
+        if (sessionMode === "spelling") {
+          const typed = normalizeSpelling(state.typedSpelling);
+          if (!typed) return;
+          const target = normalizeSpelling(q.wordObj.word);
+          isRight = typed === target;
+          state.answeredViaSpelling = true;
+          selectedOptionIndex = isRight ? q.correctIndex : -1;
+          state.selectedOptionIndex = selectedOptionIndex;
+        } else {
+          if (selectedOptionIndex === null) return;
+          isRight = selectedOptionIndex === q.correctIndex;
+          state.answeredViaSpelling = false;
+        }
+
         state.isConfirmed = true;
         isConfirmed = true;
-
-        const isRight = selectedOptionIndex === q.correctIndex;
         state.isCorrect = isRight;
 
         if (isRight) {
           correctCount++;
           streakCount++;
+          if (state.answeredViaSpelling) {
+            mcXp += 10; // Bonus XP for spelling from memory!
+          }
+          showMobDamagePopup(state.answeredViaSpelling ? `⚡ SPELL CRIT! -${state.mobHp} HP` : `-${state.mobHp} HP ⚔️`);
           state.lootMessage = triggerMinecraftReward(q.wordObj);
         } else {
           wrongCount++;
@@ -2210,6 +3178,10 @@
         if (currentIndex < activeQuestions.length - 1) {
           currentIndex++;
           renderCurrentQuestion(true);
+          const nextState = questionStates[currentIndex];
+          if (sessionMode === "spelling" && nextState && !nextState.isConfirmed) {
+            setTimeout(() => spellingInput.focus(), 40);
+          }
         } else {
           showSummaryView();
         }
@@ -2223,12 +3195,16 @@
       if (isRight) {
         revealPanel.classList.remove("wrong-banner");
         revealVerdict.className = "reveal-verdict ok";
-        revealVerdict.textContent = `✅ Correct! 回答正确${lootNote}`;
+        const spellBadge = state && state.answeredViaSpelling ? " (✍️ Spelled from Memory +10 Bonus XP!)" : "";
+        revealVerdict.textContent = `✅ Correct! 回答正确${spellBadge}${lootNote}`;
       } else {
         revealPanel.classList.add("wrong-banner");
         revealVerdict.className = "reveal-verdict no";
         const letters = ["A", "B", "C", "D"];
-        revealVerdict.textContent = `❌ Incorrect (Answer: ${letters[q.correctIndex]}) · 💔 ${lootNote}`;
+        const ansDetail = state && state.answeredViaSpelling
+          ? `Correct Spelling: "${q.wordObj.word}"`
+          : `Answer: ${letters[q.correctIndex]} (${q.wordObj.word})`;
+        revealVerdict.textContent = `❌ Incorrect (${ansDetail}) · 💔 ${lootNote}`;
       }
 
       revealWordTitle.textContent = q.wordObj.rawWord;
@@ -2301,6 +3277,61 @@
 
     // Event Listeners
     confirmOrNextBtn.addEventListener("click", handleConfirmOrNext);
+
+    function switchSessionMode(newSession) {
+      saveCurrentSessionBucket();
+      sessionMode = newSession;
+      if (!sessionBuckets[sessionMode]) {
+        sessionBuckets[sessionMode] = createSessionBucket(fullPool);
+      }
+      loadSessionBucket(sessionMode);
+
+      sessionTabEnToCn.classList.toggle("active", sessionMode === "en_to_cn");
+      sessionTabMemorize.classList.toggle("active", sessionMode === "cn_to_en");
+      sessionTabMemorize.classList.toggle("memorize-active", sessionMode === "cn_to_en");
+      sessionTabSpelling.classList.toggle("active", sessionMode === "spelling");
+      sessionTabSpelling.classList.toggle("memorize-active", sessionMode === "spelling");
+
+      quizActiveView.style.display = "flex";
+      summaryView.style.display = "none";
+      updateScoreStrip();
+      renderCurrentQuestion(true);
+      if (sessionMode === "spelling" && questionStates[currentIndex] && !questionStates[currentIndex].isConfirmed) {
+        setTimeout(() => spellingInput.focus(), 40);
+      }
+    }
+
+    sessionTabEnToCn.addEventListener("click", () => switchSessionMode("en_to_cn"));
+    sessionTabMemorize.addEventListener("click", () => switchSessionMode("cn_to_en"));
+    sessionTabSpelling.addEventListener("click", () => switchSessionMode("spelling"));
+
+    spellingInput.addEventListener("input", e => {
+      const state = questionStates[currentIndex];
+      if (!state || state.isConfirmed) return;
+      state.typedSpelling = e.target.value;
+      const hasText = Boolean(state.typedSpelling.trim());
+      checkSpellingBtn.disabled = !hasText;
+      confirmOrNextBtn.disabled = !hasText;
+      selectionStatus.textContent = hasText
+        ? `Typed: "${state.typedSpelling.trim()}"`
+        : "Waiting for spelling...";
+    });
+
+    checkSpellingBtn.addEventListener("click", () => {
+      if (!isConfirmed) {
+        handleConfirmOrNext();
+      }
+    });
+
+    revealLetterBtn.addEventListener("click", () => {
+      const q = activeQuestions[currentIndex];
+      const state = questionStates[currentIndex];
+      if (!q || !state || state.isConfirmed) return;
+      const maxLetters = q.wordObj.word.replace(/[\s-]/g, "").length;
+      state.revealedLettersCount = Math.min(maxLetters, (state.revealedLettersCount || 1) + 1);
+      spellingPatternText.textContent = buildSpellingPattern(q.wordObj.word, state.revealedLettersCount);
+      spellingInput.focus();
+    });
 
     prevBtn.addEventListener("click", () => {
       if (currentIndex > 0) {
@@ -2407,6 +3438,17 @@
       }
       if (summaryView.style.display === "block") return;
 
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      if (activeTag === "INPUT") {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!confirmOrNextBtn.disabled) {
+            handleConfirmOrNext();
+          }
+        }
+        return;
+      }
+
       const key = e.key.toUpperCase();
       if (["1", "A"].includes(key)) {
         handleSelectOption(0);
@@ -2417,7 +3459,7 @@
       } else if (["4", "D"].includes(key)) {
         handleSelectOption(3);
       } else if (e.key === "Enter" || e.key === " ") {
-        if (document.activeElement && document.activeElement.tagName === "SELECT") return;
+        if (activeTag === "SELECT" || activeTag === "BUTTON") return;
         e.preventDefault();
         if (!confirmOrNextBtn.disabled) {
           handleConfirmOrNext();
