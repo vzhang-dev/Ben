@@ -137,7 +137,7 @@
       margin: 20px auto 0;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
     }
 
@@ -623,6 +623,168 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
+
+    /* Level 6: Persuasive Article Puzzle & Choice Builder */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    @media (max-width: 820px) {
+      .puzzle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .puzzle-col-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .puzzle-col-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sentence-piece {
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .sentence-piece:hover {
+      border-color: var(--primary);
+      background: #f0fdf4;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(45, 106, 79, 0.12);
+    }
+    .sentence-piece.used {
+      opacity: 0.42;
+      pointer-events: none;
+      border-style: dashed;
+      background: #f3f4f6;
+    }
+    .piece-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .order-slot {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+    .order-slot.active-slot {
+      border-color: var(--primary);
+      border-style: solid;
+      background: #ecfdf5;
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+    }
+    .order-slot.filled {
+      border-style: solid;
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+    .order-slot.slot-correct {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+    }
+    .order-slot.slot-wrong {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+    }
+    .slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .slot-step-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .slot-actions {
+      display: flex;
+      gap: 4px;
+    }
+    .slot-mini-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+    }
+    .slot-mini-btn:hover {
+      background: #e2e8f0;
+    }
+    .choice-stage-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+    .choice-stage-card.stage-done {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+    .choice-option-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .choice-option-card:hover {
+      border-color: var(--primary);
+      background: #ecfdf5;
+    }
+    .choice-option-card.correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #065f46 !important;
+      font-weight: 600;
+    }
+    .choice-option-card.wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #991b1b !important;
+    }
   </style>
 </head>
 <body>
@@ -673,6 +835,11 @@
     <span class="badge">Level 5 实战写作</span>
     <span class="tab-title">5. Guided Paragraph Writer</span>
     <span class="tab-sub cn-inline">填空式向导：写出高分段落</span>
+  </button>
+  <button class="level-tab" onclick="switchLevel(6)">
+    <span class="badge">Level 6 篇章拼图</span>
+    <span class="tab-title">6. Article Order & Builder</span>
+    <span class="tab-sub cn-inline">选句+排序：拼出完整说服文</span>
   </button>
 </nav>
 
@@ -1288,6 +1455,89 @@
 
       <div class="step-footer">
         <button class="btn btn-secondary" onclick="switchLevel(4)">← Back to Level 4</button>
+        <button class="btn" onclick="switchLevel(6)">Next: Level 6 Article Puzzle & Builder →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEVEL 6: PERSUASIVE ARTICLE PUZZLE & CHOICE BUILDER ================= -->
+  <section class="level-section" id="level-6">
+    <!-- Part 6A: Choose the Best Persuasive Piece for Each Section (In Order: Title -> Conclusion) -->
+    <div class="card">
+      <h2>🏆 Level 6A: Choose & Build a Persuasive Article in Order! <span class="cn-inline">第六关(上)：按顺序选出最佳句子，拼出满分说服文</span></h2>
+      <p>
+        A great persuasive article follows <strong>5 clear steps in order</strong>:
+        <strong>1. Title</strong> → <strong>2. Introduction (Hook + Question)</strong> → <strong>3. Body Reason 1 (Leaders/Laws)</strong> → <strong>4. Body Reason 2 (Everyday Actions)</strong> → <strong>5. Conclusion (Call to Action)</strong>.
+      </p>
+      <div class="cn-hint">
+        💡 <strong>玩法说明：</strong> 先在下方选择一个主题（共6个热门主题），然后按照 <strong>第1步 Title（标题）→ 第5步 Conclusion（结尾）</strong> 的顺序，从每步的 3 个候选句子中选出<strong>最具说服力、最符合该部分位置</strong>的一句！全部选对会自动组装成一篇完整的高分说服文！
+      </div>
+
+      <div><strong>Step 1: Pick a Persuasive Topic (选择一个说服性文章主题):</strong></div>
+      <div class="chip-group" id="builder6ATopicGroup"></div>
+
+      <div id="builder6AStagesContainer" style="margin-top:14px;"></div>
+
+      <!-- Assembled Full Article Preview -->
+      <div id="builder6APreviewCard" style="margin-top:18px; background:linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border:2px solid #10b981; border-radius:14px; padding:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h3 style="margin:0; color:#065f46;">📜 Your Assembled Persuasive Article <span class="cn-inline">（按顺序拼出的完整文章预览）</span></h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" style="padding:6px 14px; font-size:0.88rem;" onclick="speakAssembled6A()">🔊 Read Full Article 朗读全文</button>
+            <button class="btn btn-secondary" style="padding:6px 14px; font-size:0.88rem;" onclick="resetBuilder6A()">🔄 Reset Choices 重置本篇</button>
+          </div>
+        </div>
+        <div id="builder6APreviewBody" style="margin-top:12px; background:#ffffff; border:1px solid #a7f3d0; border-radius:10px; padding:16px; font-size:1.02rem; line-height:1.8;"></div>
+      </div>
+    </div>
+
+    <!-- Part 6B: Put the Scrambled Sentence Pieces in Order (Title -> Intro -> Body 1 -> Body 2 -> Conclusion) -->
+    <div class="card">
+      <h2>🧩 Level 6B: Persuasive Article Order Puzzle! <span class="cn-inline">第六关(下)：句子排序大挑战（把打乱的句子按 Title → Conclusion 排好顺序）</span></h2>
+      <p>
+        Below are <strong>5 scrambled pieces</strong> of a persuasive article. Put them into the <strong>correct order (1 to 5)</strong> from <strong>📌 Title</strong> all the way to <strong>🚀 Conclusion</strong>!
+      </p>
+      <div class="cn-hint">
+        💡 <strong>排序秘诀：</strong>
+        ① <strong>Title (标题)</strong>：简短有力，常带感叹号或动词开头；
+        ② <strong>Introduction (开头段)</strong>：引出严峻问题 + 以<strong>反问句 (?)</strong> 收尾；
+        ③ <strong>Body Paragraph 1 (理由段1)</strong>：写大机构（<strong>Governments / School Leaders / Companies</strong> + <em>must/should</em>）；
+        ④ <strong>Body Paragraph 2 (理由段2)</strong>：写我们每个人（<strong>Each of us / Students / By doing A, B, and C...</strong>）；
+        ⑤ <strong>Conclusion (结尾段)</strong>：总结呼吁（<strong>Together, we can...</strong> 或 <strong>三连排比短句</strong>）！
+      </div>
+
+      <div><strong>Choose a Topic to Order (选择一个主题开始排序挑战):</strong></div>
+      <div class="chip-group" id="puzzle6BTopicGroup"></div>
+
+      <div class="puzzle-grid">
+        <!-- Left: Scrambled Sentence Pieces -->
+        <div class="puzzle-col-box">
+          <div class="puzzle-col-title">
+            <span>🔀 Scrambled Pieces <span class="cn-inline">(点击左侧句子填入右侧对应位置)</span></span>
+            <button class="slot-mini-btn" onclick="reshufflePuzzle6B()">🔀 Reshuffle 重新打乱</button>
+          </div>
+          <div id="puzzle6BPool"></div>
+        </div>
+
+        <!-- Right: Ordered Article Slots (1. Title -> 5. Conclusion) -->
+        <div class="puzzle-col-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="puzzle-col-title">
+            <span>📋 Article Structure in Order <span class="cn-inline">(从标题到结尾依次排列)</span></span>
+            <button class="slot-mini-btn" onclick="clearPuzzle6BSlots()">🗑️ Clear 清空</button>
+          </div>
+          <div id="puzzle6BSlots"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <button class="btn" onclick="checkPuzzle6BOrder()">✅ Check My Article Order 检查排序</button>
+            <button class="btn btn-secondary" onclick="showPuzzle6BHint()">💡 Give Me a Hint 提示下一步</button>
+            <button class="btn btn-secondary" onclick="speakPuzzle6BArticle()">🔊 Listen to Ordered Article</button>
+          </div>
+          <div id="puzzle6BFeedback" class="feedback" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn btn-secondary" onclick="switchLevel(5)">← Back to Level 5: Guided Writer</button>
         <button class="btn" onclick="switchLevel(0)">🎉 Back to Overview</button>
       </div>
     </div>
@@ -2910,6 +3160,723 @@
   renderPlasticStraws();
   renderSpotEmotion();
   renderTransformSentences();
+
+  // ================= LEVEL 6: PERSUASIVE ARTICLE CHOICE BUILDER & ORDER PUZZLE =================
+  const articleStructureMeta = [
+    { role: "title", badge: "Step 1: 📌 Title (标题)", clue: "Short, powerful headline with a strong verb that states your opinion!" },
+    { role: "intro", badge: "Step 2: 🪝 Introduction (开头段: Hook + Question)", clue: "Introduces the urgent problem with emotive words and ends with a Rhetorical Question (?)!" },
+    { role: "body1", badge: "Step 3: 🏛️ Body Paragraph 1 (理由段1: Leaders & Laws)", clue: "Uses High Modality (must, should, clearly) to state what Governments, Schools, or Companies must do!" },
+    { role: "body2", badge: "Step 4: 🙋 Body Paragraph 2 (理由段2: Everyday Actions)", clue: "Shows what EACH OF US can do every day using 3 specific actions (By doing A, B, and C...)!" },
+    { role: "conclusion", badge: "Step 5: 🚀 Conclusion (结尾段: Call to Action)", clue: "Leaves the reader inspired with a Rule of Three or a final Call to Action (Together, we can...)!" }
+  ];
+
+  const level6TopicsData = {
+    forests: {
+      key: "forests",
+      tabLabel: "🌳 Protect Our Forests (保护森林)",
+      pieces: [
+        {
+          role: "title",
+          text: "Protect Our Planet’s Precious Forests!",
+          cn: "保护我们星球珍贵的森林！（强力动词开头 + 情感词 precious）",
+          wrongOptions: [
+            { text: "Some Trees Grow in the Forest.", cn: "有些树长在森林里。（只是平淡陈述事实，没有说服力）", whyWrong: "This is just a plain fact, not a persuasive title with an opinion!" },
+            { text: "Together, we can make a future where nature and people thrive.", cn: "携手努力，我们能创造人与自然和谐共荣的未来。（这是文章最后一句 Conclusion，不是标题！）", whyWrong: "This is a Conclusion sentence, not a short Title!" }
+          ],
+          whyRight: "Strong action verb ('Protect') + Expanded Noun Phrase ('Our Planet’s Precious Forests') makes a powerful Title!"
+        },
+        {
+          role: "intro",
+          text: "Forests are the lungs of our planet — yet they are disappearing fast. Every minute, we lose an area of forest the size of twenty football fields. Shouldn’t we do something about it?",
+          cn: "森林是地球之肺，但它们正迅速消失。每分钟我们都失去20个足球场大小的森林。难道我们不该做点什么吗？（比喻Hook + 事实 + 反问句）",
+          wrongOptions: [
+            { text: "This article is going to tell you some facts about wood and paper.", cn: "这篇文章将告诉你一些关于木头和纸的事实。（平淡无奇，缺乏情感词和反问句）", whyWrong: "Too plain! A strong persuasive Introduction needs a Hook and a Rhetorical Question." },
+            { text: "By planting trees, reducing paper waste, and supporting eco-friendly brands, each of us can help.", cn: "通过种树、减少纸张浪费和支持环保品牌，我们每个人都能帮忙。（这是第4步 Body 2 具体个人行动，不是开头段！）", whyWrong: "This belongs in Body Paragraph 2 (Everyday Actions), not the Introduction!" }
+          ],
+          whyRight: "Starts with a metaphor ('lungs of our planet'), gives a shocking fact, and ends with a Rhetorical Question!"
+        },
+        {
+          role: "body1",
+          text: "First, we must act now. Governments should create stronger laws to stop illegal logging, and companies must use natural resources responsibly. Clearly, we cannot keep destroying what keeps us alive.",
+          cn: "首先，我们必须立即行动。政府应该制定更严格的法律制止非法伐木，企业必须负责任地使用自然资源。显然，我们不能继续摧毁维系我们生命的东西。",
+          wrongOptions: [
+            { text: "Maybe companies could try cutting down slightly fewer trees if they feel like it.", cn: "如果企业愿意的话，也许可以试着少砍一点点树。（maybe/could 语气太弱，毫无说服力！）", whyWrong: "Uses weak modality ('maybe', 'could', 'if they feel like it'). Use High Modality like 'must' and 'should'!" },
+            { text: "Protect the trees. Save the animals. Heal our Earth today!", cn: "保护树木。拯救动物。今天就治愈我们的地球！（这是结尾段的三连排比口号！）", whyWrong: "This is a Conclusion Call to Action, not Body Paragraph 1!" }
+          ],
+          whyRight: "Uses High Modality ('must', 'should', 'Clearly') to explain what big leaders (Governments & Companies) must do!"
+        },
+        {
+          role: "body2",
+          text: "Furthermore, each of us can make a difference. By planting trees, reducing paper waste, and supporting eco-friendly brands, we can protect the forests that so many living things depend on.",
+          cn: "此外，我们每个人都能带来改变。通过植树、减少纸张浪费和支持环保品牌，我们就能保护无数生物赖以生存的森林。",
+          wrongOptions: [
+            { text: "People use paper at school and at home every day.", cn: "人们每天在学校和家里用纸。（只是普通事实，没有给出任何具体行动建议）", whyWrong: "Just a plain statement — it doesn’t tell the reader what actions to take!" },
+            { text: "Forests are the lungs of our planet — shouldn’t we save them?", cn: "森林是地球之肺——难道我们不该拯救它们吗？（这是开头段的 Hook 和反问句！）", whyWrong: "This belongs in the Introduction (Hook + Rhetorical Question)!" }
+          ],
+          whyRight: "Uses 'Furthermore, each of us...' and lists 3 concrete everyday actions ('planting..., reducing..., and supporting...')!"
+        },
+        {
+          role: "conclusion",
+          text: "Protect the trees. Save the wildlife. Together, we can make a future where nature and people thrive!",
+          cn: "保护树木。拯救野生动物。携手努力，我们定能创造一个自然与人类共同繁荣的未来！（三连节奏 + 结尾强力号召）",
+          wrongOptions: [
+            { text: "That is everything I know about trees. Bye!", cn: "这就是我知道的关于树的一切。再见！（结尾太随意，没有说服号召力）", whyWrong: "Never end a persuasive article with a weak 'Bye!' — end with an inspiring Call to Action!" },
+            { text: "First, governments must create stricter laws to stop illegal logging.", cn: "首先，政府必须制定更严格的法律来制止非法砍伐。（这是第一段理由 Body 1，不是结尾段！）", whyWrong: "Starts with 'First...' — that belongs in Body Paragraph 1, not the Conclusion!" }
+          ],
+          whyRight: "Combines short punchy imperatives with an inspiring final Call to Action ('Together, we can...')!"
+        }
+      ]
+    },
+    plastic: {
+      key: "plastic",
+      tabLabel: "🥤 Ban Plastic Waste (拒绝塑料污染)",
+      pieces: [
+        {
+          role: "title",
+          text: "Say No to Harmful Single-Use Plastics!",
+          cn: "向有害的一次性塑料说不！（态度鲜明的祈使句标题）",
+          wrongOptions: [
+            { text: "Plastic Straws Are Made in Factories.", cn: "塑料吸管是在工厂里制造的。（平淡的事实，没有表达观点）", whyWrong: "States a neutral fact instead of a persuasive opinion!" },
+            { text: "Furthermore, each of us should bring our own reusable bags and water bottles.", cn: "此外，我们每个人都应该自带可重复使用的袋子和水瓶。（这是理由段2的句子，太长，不适合做标题）", whyWrong: "Starts with 'Furthermore...' — this is Body Paragraph 2, not a Title!" }
+          ],
+          whyRight: "Clear, urgent, and uses emotive vocabulary ('Harmful') right in the Title!"
+        },
+        {
+          role: "intro",
+          text: "Every single day, tons of toxic plastic waste pollute our planet’s precious oceans and harm innocent sea turtles. Have you ever wondered what happens to a plastic straw after you throw it away?",
+          cn: "每一天，成吨的有毒塑料垃圾污染着我们星球珍贵的海洋，伤害无辜的海龟。你有没有想过一根塑料吸管被扔掉后会发生什么？",
+          wrongOptions: [
+            { text: "I am going to write five sentences about plastic bottles today.", cn: "我今天要写五句关于塑料瓶的话。（小学生常见无效开头，没有吸引力和情感词）", whyWrong: "Avoid saying 'I am going to write...' — hook the reader with emotive words and a question!" },
+            { text: "Refuse plastic straws. Reuse your water bottle. Rescue our oceans today!", cn: "拒绝塑料吸管。重复使用水瓶。今天就拯救我们的海洋！（这是结尾段 Conclusion！）", whyWrong: "This Rule of Three Call to Action belongs at the very end (Conclusion)!" }
+          ],
+          whyRight: "Hooks the reader with emotive adjectives ('toxic', 'precious', 'innocent') and ends with a Rhetorical Question!"
+        },
+        {
+          role: "body1",
+          text: "First of all, governments must create stricter laws to ban single-use plastic bags, and supermarkets have to provide eco-friendly paper or cloth alternatives. Undeniably, we cannot allow plastic trash to choke marine life.",
+          cn: "首先，政府必须制定更严格的法律禁止一次性塑料袋，超市必须提供环保的纸袋或布袋替代品。不可否认，我们不能允许塑料垃圾扼杀海洋生物。",
+          wrongOptions: [
+            { text: "Perhaps supermarkets might think about using less plastic someday.", cn: "也许超市有一天可能会考虑少用点塑料。（perhaps/might 语气极其软弱）", whyWrong: "Too weak! 'Perhaps' and 'might' do not persuade anyone." },
+            { text: "Say No to Harmful Single-Use Plastics!", cn: "向有害的一次性塑料说不！（这是文章标题 Title！）", whyWrong: "This short headline is the Title, not Body Paragraph 1!" }
+          ],
+          whyRight: "Starts with 'First of all' and uses High Modality ('must', 'have to', 'Undeniably') aimed at Governments and Supermarkets!"
+        },
+        {
+          role: "body2",
+          text: "In addition, each of us can help stop ocean pollution every day. By carrying reusable water bottles, bringing cloth shopping bags, and refusing plastic straws, we can drastically cut down harmful waste.",
+          cn: "此外，我们每个人每天都能帮助制止海洋污染。通过随身携带可重复使用的水杯、自带布购物袋以及拒绝塑料吸管，我们能大幅减少有害垃圾。",
+          wrongOptions: [
+            { text: "Some people drink water from plastic bottles when they are thirsty.", cn: "有些人渴了会喝塑料瓶装水。（没有提出任何改进建议或行动方案）", whyWrong: "Does not persuade or give the 3 everyday actions readers should take!" },
+            { text: "Every single day, tons of toxic plastic waste pollute our oceans — isn’t that heartbreaking?", cn: "每天都有成吨有毒塑料污染海洋——这难道不令人心碎吗？（这是开头段 Intro！）", whyWrong: "This is the Introduction Hook & Rhetorical Question, not Body Paragraph 2!" }
+          ],
+          whyRight: "Transitions smoothly ('In addition, each of us...') and gives 3 practical actions ('carrying..., bringing..., and refusing...')!"
+        },
+        {
+          role: "conclusion",
+          text: "Refuse single-use plastic. Reuse your bags and bottles. Together, we will keep our oceans sparkling blue for generations to come!",
+          cn: "拒绝一次性塑料。重复使用袋子和水瓶。携手努力，我们将为子孙后代留住蔚蓝清澈的海洋！",
+          wrongOptions: [
+            { text: "First of all, governments must create stricter laws to limit plastic waste.", cn: "首先，政府必须制定更严格的法律限制塑料垃圾。（这是第一段理由 Body 1！）", whyWrong: "'First of all...' starts Body Paragraph 1, not the Conclusion!" },
+            { text: "Plastic is bad, so thank you for reading my paragraph.", cn: "塑料不好，谢谢阅读我的段落。（结尾软弱，没有号召行动）", whyWrong: "Weak ending! Use Rule of Three and 'Together, we will...' to inspire action." }
+          ],
+          whyRight: "Uses powerful parallel imperatives + 'Together, we will...' for an unforgettable Conclusion!"
+        }
+      ]
+    },
+    ice: {
+      key: "ice",
+      tabLabel: "🐻‍❄️ Stop Melting Ice Caps (拯救北极冰川)",
+      pieces: [
+        {
+          role: "title",
+          text: "Save the Melting Arctic Ice Caps Now!",
+          cn: "立即拯救正在融化的北极冰盖！（强力动词 Save + 紧迫感 Now!）",
+          wrongOptions: [
+            { text: "Ice Is Very Cold in the Winter.", cn: "冬天的冰非常冷。（常识陈述，毫无说服观点）", whyWrong: "Just a basic fact — a Title must announce your persuasive goal!" },
+            { text: "By turning off unused lights, walking to school, and saving electricity, we can all help.", cn: "通过关掉不用的灯、步行上学和节约用电，我们都能帮忙。（这是理由段2的长句，不是标题）", whyWrong: "This is Body Paragraph 2 (Everyday Actions), not a headline Title!" }
+          ],
+          whyRight: "Urgent action verb ('Save') + clear topic ('Melting Arctic Ice Caps') + 'Now!' grabs attention immediately!"
+        },
+        {
+          role: "intro",
+          text: "The frozen homes of innocent polar bears are melting away before our eyes due to global warming. Rising sea levels threaten coastal cities and fragile wildlife everywhere. How can we stand by while their world vanishes?",
+          cn: "由于全球变暖，无辜北极熊的冰雪家园正在我们眼前融化消失。海平面上升威胁着世界各地的沿海城市和脆弱的野生动物。当它们的世界消失时，我们怎能袖手旁观？",
+          wrongOptions: [
+            { text: "Polar bears have white fur and live in the Arctic.", cn: "北极熊有白色的毛，住在北极。（普通百科介绍，没有紧迫感和反问句）", whyWrong: "Sounds like a science encyclopedia, not a persuasive Hook with a Rhetorical Question!" },
+            { text: "Together, we can cool our planet and protect Arctic wildlife forever!", cn: "携手努力，我们能为地球降温，永远保护北极野生动物！（这是结尾段 Conclusion！）", whyWrong: "'Together, we can...' is the final Conclusion sentence, not the Introduction!" }
+          ],
+          whyRight: "Uses an Expanded Noun Phrase ('The frozen homes of innocent polar bears') + emotive words + a Rhetorical Question!"
+        },
+        {
+          role: "body1",
+          text: "First, governments and energy companies must act immediately. World leaders have to switch from dirty fossil fuels to clean renewable energy like solar and wind power. Clearly, reducing carbon emissions is essential for our survival.",
+          cn: "首先，政府和能源公司必须立即行动。各国领导人必须从肮脏的化石燃料转向太阳能和风能等清洁可再生能源。显然，减少碳排放对我们的生存至关重要。",
+          wrongOptions: [
+            { text: "Maybe factories could pollute a little bit less next year if it is easy.", cn: "如果容易的话，也许工厂明年可以少污染一点点。（语气软弱，毫无紧迫感）", whyWrong: "Uses weak modality ('maybe', 'could'). Persuasive writing needs 'must', 'have to', and 'essential'!" },
+            { text: "How can we stand by while the polar bears’ icy world vanishes?", cn: "当北极熊的冰雪世界消失时，我们怎能袖手旁观？（这是开头段的反问句！）", whyWrong: "This Rhetorical Question belongs at the end of the Introduction!" }
+          ],
+          whyRight: "Focuses on big institutions (Governments & Energy Companies) with strong modality ('must', 'have to', 'Clearly')!"
+        },
+        {
+          role: "body2",
+          text: "Moreover, each of us plays a vital role in slowing down climate change. By turning off unused lights, riding bikes instead of driving cars, and wasting less electricity at home, we can shrink our carbon footprint every day.",
+          cn: "此外，我们每个人在减缓气候变化中都扮演着至关重要的角色。通过关掉不用的灯、骑自行车代替开车以及在家里少浪费电，我们每天都能减少碳足迹。",
+          wrongOptions: [
+            { text: "Cars use gasoline and drive on the roads in our city.", cn: "汽车使用汽油并在我们城市的道路上行驶。（平淡事实，没有告诉读者具体该怎么做）", whyWrong: "Plain fact! Body Paragraph 2 should tell readers 3 concrete everyday actions they can take." },
+            { text: "Save the Melting Arctic Ice Caps Now!", cn: "立即拯救正在融化的北极冰盖！（这是标题 Title！）", whyWrong: "This short headline belongs in Step 1 (Title)!" }
+          ],
+          whyRight: "Connects with 'Moreover, each of us...' and gives a clear Rule of Three of daily energy-saving habits!"
+        },
+        {
+          role: "conclusion",
+          text: "Save energy. Cut pollution. Protect the Arctic! Together, we can cool our warming planet and give polar bears a safe future.",
+          cn: "节约能源。减少污染。保护北极！携手努力，我们就能为变暖的地球降温，给北极熊一个安全的未来。",
+          wrongOptions: [
+            { text: "First, governments must switch to clean solar and wind power.", cn: "首先，政府必须转向清洁的太阳能和风能。（带 First，属于理由段1 Body 1！）", whyWrong: "Starts with 'First...' — that belongs in Body Paragraph 1!" },
+            { text: "I hope you liked my essay about ice. The end.", cn: "希望你喜欢我关于冰的文章。剧终。（不正式，缺乏号召力）", whyWrong: "Never write 'The end' in a persuasive article — finish with a strong Call to Action!" }
+          ],
+          whyRight: "Rule of Three ('Save energy. Cut pollution. Protect the Arctic!') + hopeful Call to Action ('Together, we can...')!"
+        }
+      ]
+    },
+    wildlife: {
+      key: "wildlife",
+      tabLabel: "🐢 Protect Endangered Animals (保护濒危动物)",
+      pieces: [
+        {
+          role: "title",
+          text: "Defend Our Planet’s Endangered Wildlife Before It’s Too Late!",
+          cn: "在太晚之前保卫我们星球的濒危野生动物！（强力动词 Defend + 紧迫感）",
+          wrongOptions: [
+            { text: "Many Different Animals Live in the Zoo.", cn: "动物园里住着许多不同的动物。（毫无说服观点）", whyWrong: "Plain statement with no persuasive message or urgency!" },
+            { text: "First, governments must enforce strict laws against poaching and habitat destruction.", cn: "首先，政府必须严格执法打击偷猎和栖息地破坏。（这是理由段1，不是标题）", whyWrong: "This full sentence starting with 'First...' belongs in Body Paragraph 1!" }
+          ],
+          whyRight: "Uses a powerful verb ('Defend'), an Expanded Noun Phrase, and urgent timing ('Before It’s Too Late')!"
+        },
+        {
+          role: "intro",
+          text: "Every endangered animal struggling to survive in shrinking forests and polluted oceans deserves protection. It is cruel and unfair that magnificent creatures like sea turtles and tigers face extinction because of human greed. Will we let them disappear forever?",
+          cn: "每一个在萎缩的森林和被污染的海洋中挣扎求生的濒危动物都值得保护。海龟和老虎等壮丽的生物因为人类的贪婪而面临灭绝，这是残忍且不公平的。我们会让它们永远消失吗？",
+          wrongOptions: [
+            { text: "Tigers have stripes and sea turtles have hard shells.", cn: "老虎有条纹，海龟有硬壳。（只是外貌描写，没有提出严峻问题）", whyWrong: "Just physical descriptions — an Introduction must state the problem and ask a Rhetorical Question!" },
+            { text: "Protect their habitats. Respect their lives. Save endangered species today!", cn: "保护它们的栖息地。尊重它们的生命。今天就拯救濒危物种！（这是结尾段 Conclusion！）", whyWrong: "This Rule of Three Call to Action belongs in the Conclusion!" }
+          ],
+          whyRight: "Uses PDF Page 13’s Expanded Noun Phrase ('Every endangered animal struggling to survive') + emotive words ('cruel', 'unfair') + a Rhetorical Question!"
+        },
+        {
+          role: "body1",
+          text: "First, governments must enforce stricter laws to punish illegal poaching, and builders have to stop destroying natural wildlife habitats. Undoubtedly, protecting nature reserves is the only way to keep rare species safe.",
+          cn: "首先，政府必须执行更严格的法律来严惩非法偷猎，建筑商必须停止破坏野生动物的自然栖息地。毫无疑问，保护自然保护区是确保珍稀物种安全的唯一途径。",
+          wrongOptions: [
+            { text: "Maybe poachers might stop hunting rare animals if we ask nicely.", cn: "如果我们客气地请求，也许偷猎者可能会停止猎杀珍稀动物。（语气太弱，不切实际）", whyWrong: "Weak modality ('maybe', 'might') fails to show urgency!" },
+            { text: "Defend Our Planet’s Endangered Wildlife Before It’s Too Late!", cn: "在太晚之前保卫我们星球的濒危野生动物！（这是标题 Title！）", whyWrong: "This headline is the Title, not Body Paragraph 1!" }
+          ],
+          whyRight: "Clearly states what authorities and companies MUST do using High Modality ('must', 'have to', 'Undoubtedly')!"
+        },
+        {
+          role: "body2",
+          text: "Furthermore, every student and family can help protect fragile wildlife. By refusing products made from wild animals, keeping parks and beaches clean, and supporting wildlife conservation groups, we can give animals a safe place to live.",
+          cn: "此外，每个学生和家庭都能帮助保护脆弱的野生动物。通过拒绝野生动物制品、保持公园和海滩清洁以及支持野生动物保护组织，我们能给动物一个安全的家园。",
+          wrongOptions: [
+            { text: "We saw a documentary about elephants in science class last week.", cn: "上周我们在科学课上看了一部关于大象的纪录片。（只是个人经历叙述，没有说服建议）", whyWrong: "Just a story fact — it doesn’t list the 3 actions readers should take!" },
+            { text: "Will we let magnificent tigers and sea turtles disappear forever?", cn: "我们会让壮丽的老虎和海龟永远消失吗？（这是开头段的反问句！）", whyWrong: "This Rhetorical Question belongs in the Introduction!" }
+          ],
+          whyRight: "Uses 'Furthermore...' and gives 3 clear actions ('refusing..., keeping..., and supporting...') that ordinary people can do!"
+        },
+        {
+          role: "conclusion",
+          text: "Protect their habitats. Respect their lives. Save our wildlife! Together, we will build a world where every creature can thrive.",
+          cn: "保护它们的栖息地。尊重它们的生命。拯救我们的野生动物！携手努力，我们将建设一个让每个生灵都能茁壮成长的世界。",
+          wrongOptions: [
+            { text: "First, governments must punish illegal poaching with stricter laws.", cn: "首先，政府必须用更严格的法律严惩非法偷猎。（这是理由段1 Body 1！）", whyWrong: "Starts with 'First...' — that belongs in Body Paragraph 1!" },
+            { text: "Animals are cute, so that is the end of my writing.", cn: "动物很可爱，我的写作到此结束。（非常平淡，缺乏感染力）", whyWrong: "Too weak! Finish with Rule of Three + 'Together, we will...'!" }
+          ],
+          whyRight: "Strong Rule of Three + inspiring 'Together, we will...' Call to Action!"
+        }
+      ]
+    },
+    foodwaste: {
+      key: "foodwaste",
+      tabLabel: "🍎 Stop School Food Waste (珍惜粮食拒绝浪费)",
+      pieces: [
+        {
+          role: "title",
+          text: "Stop Wasting Precious Food in Our School Cafeteria!",
+          cn: "停止在我们学校食堂浪费珍贵的食物！（痛点明确 + 情感词 precious）",
+          wrongOptions: [
+            { text: "Our School Cafeteria Serves Lunch at Noon.", cn: "我们学校食堂中午供应午餐。（普通日常事实，不是说服标题）", whyWrong: "Just a schedule fact — it doesn’t express a persuasive stance!" },
+            { text: "Together, we can build a zero-waste school where every meal is valued!", cn: "携手努力，我们能共建珍惜每一餐的零浪费校园！（这是结尾句 Conclusion！）", whyWrong: "This is the final Conclusion sentence, not the Title!" }
+          ],
+          whyRight: "Directly calls for action ('Stop Wasting Precious Food') in a place every student knows!"
+        },
+        {
+          role: "intro",
+          text: "Every single day, mountains of untouched rice, fresh fruit, and warm vegetables are dumped straight into our cafeteria trash bins. Wasting good food harms the environment and wastes farmers’ hard work. Isn’t it heartbreaking to throw away meals while millions go hungry?",
+          cn: "每一天，堆积如山的未动过的米饭、新鲜水果和热菜被直接倒进食堂垃圾桶。浪费好食物既破坏环境，又辜负农民的辛勤汗水。当数百万人挨饿时，扔掉饭菜难道不令人心碎吗？",
+          wrongOptions: [
+            { text: "Today we had noodles and apples for lunch at school.", cn: "今天我们在学校午餐吃了面条和苹果。（流水账叙述，毫无说服力）", whyWrong: "Plain diary sentence — needs emotive language and a Rhetorical Question!" },
+            { text: "By taking only what we can eat, finishing our vegetables, and sharing unopened snacks, we can stop waste.", cn: "通过按量取餐、吃完蔬菜和分享未拆封零食，我们能制止浪费。（这是理由段2 Body 2！）", whyWrong: "This 3-action sentence belongs in Body Paragraph 2!" }
+          ],
+          whyRight: "Paints a vivid picture with Expanded Noun Phrases + emotive word ('heartbreaking') + a Rhetorical Question!"
+        },
+        {
+          role: "body1",
+          text: "First, schools and cafeterias must take action to reduce waste. Cafeterias should offer flexible portion sizes for younger students, and school leaders must set up food-composting bins. Clearly, smart school rules will save tons of food every month.",
+          cn: "首先，学校和食堂必须采取行动减少浪费。食堂应该为低年级学生提供大小可选的分量，校领导必须设置厨余堆肥桶。显然，明智的学校制度每个月都能省下成吨的食物。",
+          wrongOptions: [
+            { text: "Maybe the cafeteria could think about food waste next year.", cn: "也许食堂明年可以考虑一下食物浪费问题。（语气软弱拖延）", whyWrong: "Uses weak modality ('maybe', 'could'). Use 'must', 'should', and 'Clearly'!" },
+            { text: "Isn’t it heartbreaking to throw away good meals into the trash?", cn: "把好好的饭菜扔进垃圾桶难道不令人心碎吗？（这是开头段的反问句！）", whyWrong: "This Rhetorical Question belongs at the end of the Introduction!" }
+          ],
+          whyRight: "Focuses on institutional solutions (Schools & Cafeterias) using High Modality ('must', 'should', 'Clearly')!"
+        },
+        {
+          role: "body2",
+          text: "Second, each of us has the power to change our daily lunch habits. By taking only what we can finish, eating our healthy vegetables, and composting leftover fruit peels, every student can become a zero-waste hero.",
+          cn: "其次，我们每个人都有能力改变日常午餐习惯。通过只盛自己吃得完的分量、吃完健康的蔬菜以及将果皮堆肥，每个同学都能成为零浪费小英雄。",
+          wrongOptions: [
+            { text: "Students sit at long tables when they eat lunch with friends.", cn: "学生们和朋友吃午饭时坐在长桌旁。（毫无意义的陈述句）", whyWrong: "Plain observation — does not give persuasive everyday actions!" },
+            { text: "Stop Wasting Precious Food in Our School Cafeteria!", cn: "停止在我们学校食堂浪费珍贵的食物！（这是标题 Title！）", whyWrong: "This headline is Step 1 (Title)!" }
+          ],
+          whyRight: "Addresses students directly ('each of us') and lists 3 clear lunch habits ('taking..., eating..., and composting...')!"
+        },
+        {
+          role: "conclusion",
+          text: "Respect the farmers. Treasure your meal. Empty your plate! Together, we can build a zero-waste school where every bite counts.",
+          cn: "尊重农民汗水。珍惜盘中餐食。践行光盘行动！携手努力，我们就能共建每一口都不浪费的绿色校园。",
+          wrongOptions: [
+            { text: "First, cafeterias should offer flexible portion sizes for students.", cn: "首先，食堂应该为学生提供灵活的餐食分量。（这是第一段理由 Body 1！）", whyWrong: "Starts with 'First...' — that belongs in Body Paragraph 1!" },
+            { text: "Lunch is over now, time to go back to the classroom.", cn: "现在午饭结束了，该回教室了。（完全偏离说服主题）", whyWrong: "Not a persuasive Call to Action!" }
+          ],
+          whyRight: "Punchy Rule of Three ('Respect... Treasure... Empty...') + inspiring final Call to Action!"
+        }
+      ]
+    },
+    greentravel: {
+      key: "greentravel",
+      tabLabel: "🚲 Green Travel & Clean Air (绿色出行保卫蓝天)",
+      pieces: [
+        {
+          role: "title",
+          text: "Choose Green Travel to Protect the Clean Air We Breathe!",
+          cn: "选择绿色出行，保卫我们呼吸的清新空气！（动词 Choose + 明确目标）",
+          wrongOptions: [
+            { text: "Many Cars Have Four Wheels and an Engine.", cn: "许多汽车有四个轮子和一个发动机。（普通科普事实，毫无说服性）", whyWrong: "Plain fact with zero persuasive opinion!" },
+            { text: "Furthermore, by walking to nearby places, riding bicycles, and taking public buses, we can cut air pollution.", cn: "此外，通过步行去附近的地方、骑自行车和乘坐公交车，我们能减少空气污染。（这是理由段2 Body 2！）", whyWrong: "Starts with 'Furthermore...' — this belongs in Body Paragraph 2!" }
+          ],
+          whyRight: "Action-oriented Title ('Choose Green Travel') with an Expanded Noun Phrase ('the Clean Air We Breathe')!"
+        },
+        {
+          role: "intro",
+          text: "Every morning, endless lines of cars pump thick, toxic exhaust fumes into the sky around our schools and neighborhoods. This dangerous air pollution harms children’s lungs and speeds up global warming. Don’t we all deserve to breathe fresh, clean air under a blue sky?",
+          cn: "每天早晨，排成长龙的汽车向我们学校和社区周围的天空排放浓重有毒的尾气。这种危险的空气污染伤害儿童的肺部并加速全球变暖。难道我们不都应该在蓝天下呼吸新鲜洁净的空气吗？",
+          wrongOptions: [
+            { text: "My dad drives a silver car to work in the morning.", cn: "我爸爸早上开一辆银色的车去上班。（个人生活琐事，没有提出公共环境问题）", whyWrong: "Too personal and plain — an Introduction needs a strong Hook and Rhetorical Question!" },
+            { text: "Walk more. Ride bikes. Breathe clean! Together, we will bring back bright blue skies!", cn: "多走路。骑单车。呼吸清新空气！携手努力，我们将找回湛蓝的天空！（这是结尾段 Conclusion！）", whyWrong: "This Rule of Three Call to Action belongs in the Conclusion!" }
+          ],
+          whyRight: "Vivid Expanded Noun Phrase ('endless lines of cars') + emotive words ('toxic', 'dangerous') + Rhetorical Question!"
+        },
+        {
+          role: "body1",
+          text: "First, city governments must build safer bike lanes and expand electric bus and subway networks. Car companies also have to produce clean electric vehicles instead of polluting gas cars. Undeniably, greener city transport is essential for public health.",
+          cn: "首先，市政府必须建设更安全的自行车道并扩建电动公交和地铁网络。汽车公司也必须生产清洁的电动汽车，而不是污染环境的燃油车。不可否认，更绿色的城市交通对公众健康至关重要。",
+          wrongOptions: [
+            { text: "Maybe cities could paint one bike lane if they have extra time.", cn: "如果城市有空余时间的话，也许可以画一条自行车道。（语气太弱，缺乏紧迫感）", whyWrong: "Weak modality ('maybe', 'could'). Use 'must', 'have to', and 'Undeniably'!" },
+            { text: "Don’t we all deserve to breathe fresh, clean air under a blue sky?", cn: "难道我们不都应该在蓝天下呼吸新鲜洁净的空气吗？（这是开头段的反问句！）", whyWrong: "This Rhetorical Question belongs at the end of the Introduction!" }
+          ],
+          whyRight: "Shows what City Governments and Car Companies MUST do using High Modality ('must', 'have to', 'Undeniably')!"
+        },
+        {
+          role: "body2",
+          text: "Furthermore, each of us can make smart travel choices every single day. By walking or cycling to school, taking the bus or subway with our families, and turning off car engines while waiting, we can keep millions of tons of smoke out of the air.",
+          cn: "此外，我们每个人每天都能做出明智的出行选择。通过步行或骑车上学、与家人乘坐公交或地铁，以及在停车等待时熄火，我们能让数百万吨浓烟不再排入空气中。",
+          wrongOptions: [
+            { text: "Bicycles have two pedals and handlebars for steering.", cn: "自行车有两个脚踏板和用来转向的车把。（常识介绍，不是说服行动）", whyWrong: "Just a description of a bike — does not persuade readers with 3 green travel habits!" },
+            { text: "Choose Green Travel to Protect the Clean Air We Breathe!", cn: "选择绿色出行，保卫我们呼吸的清新空气！（这是文章标题 Title！）", whyWrong: "This short headline belongs in Step 1 (Title)!" }
+          ],
+          whyRight: "Uses 'Furthermore, each of us...' + 3 specific green travel habits ('walking or cycling..., taking..., and turning off...')!"
+        },
+        {
+          role: "conclusion",
+          text: "Walk more. Ride bikes. Breathe clean! Together, we will clear the smog and protect our sparkling blue skies!",
+          cn: "多步行。骑单车。净呼吸！携手努力，我们将驱散雾霾，守护瓦蓝清澈的天空！",
+          wrongOptions: [
+            { text: "First, city governments must build safer bike lanes and subways.", cn: "首先，市政府必须建设更安全的自行车道和地铁。（这是第一段理由 Body 1！）", whyWrong: "Starts with 'First...' — that belongs in Body Paragraph 1!" },
+            { text: "That is all I want to say about buses and cars.", cn: "这就是我想说的关于公交车和汽车的全部内容。（平淡无奇的结尾）", whyWrong: "Weak ending! Use Rule of Three + 'Together, we will...'!" }
+          ],
+          whyRight: "Memorable Rule of Three ('Walk more. Ride bikes. Breathe clean!') + inspiring Call to Action!"
+        }
+      ]
+    }
+  };
+
+  // ---------- Part 6A Logic: Choose Best Sentence Piece for Each Stage (1 to 5 in Order) ----------
+  let current6ATopic = "forests";
+  let builder6ASelections = {}; // stageIdx -> true when solved
+  let builder6AOptionOrders = {}; // stageIdx -> shuffled array of options
+
+  function initLevel6A() {
+    render6ATopicButtons();
+    load6ATopic("forests");
+  }
+
+  function render6ATopicButtons() {
+    const grp = document.getElementById("builder6ATopicGroup");
+    if (!grp) return;
+    grp.innerHTML = Object.values(level6TopicsData).map(t => `
+      <button class="chip ${t.key === current6ATopic ? 'selected' : ''}" onclick="load6ATopic('${t.key}')">${t.tabLabel}</button>
+    `).join("");
+  }
+
+  function load6ATopic(topicKey) {
+    current6ATopic = topicKey;
+    builder6ASelections = {};
+    builder6AOptionOrders = {};
+    const topic = level6TopicsData[topicKey];
+    topic.pieces.forEach((p, idx) => {
+      const allOpts = [
+        { text: p.text, cn: p.cn, isCorrect: true, feedback: p.whyRight },
+        ...p.wrongOptions.map(w => ({ text: w.text, cn: w.cn, isCorrect: false, feedback: w.whyWrong }))
+      ];
+      for (let i = allOpts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allOpts[i], allOpts[j]] = [allOpts[j], allOpts[i]];
+      }
+      builder6AOptionOrders[idx] = allOpts;
+    });
+    render6ATopicButtons();
+    render6AStages();
+    update6APreview();
+  }
+
+  function render6AStages() {
+    const container = document.getElementById("builder6AStagesContainer");
+    if (!container) return;
+    const topic = level6TopicsData[current6ATopic];
+
+    container.innerHTML = topic.pieces.map((p, sIdx) => {
+      const meta = articleStructureMeta[sIdx];
+      const isDone = !!builder6ASelections[sIdx];
+      const opts = builder6AOptionOrders[sIdx] || [];
+      return `
+        <div class="choice-stage-card ${isDone ? 'stage-done' : ''}" id="stage6a-card-${sIdx}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="slot-step-badge">${meta.badge}</span>
+              <span style="font-size:0.88rem; color:var(--muted); margin-left:6px;">${meta.clue}</span>
+            </div>
+            <span id="stage6a-status-${sIdx}" style="font-weight:700; font-size:0.88rem; color:${isDone ? '#059669' : '#6b7280'};">
+              ${isDone ? '✅ Locked In! 已选对' : '⏳ Pick the best piece below 请选择'}
+            </span>
+          </div>
+          ${buildVocabHelperHtml(p.text)}
+          <div style="margin-top:6px;">
+            ${opts.map((opt, oIdx) => `
+              <button class="choice-option-card ${isDone && opt.isCorrect ? 'correct' : ''}"
+                      onclick="pick6AOption(${sIdx}, ${oIdx}, this)">
+                <div><strong>Option ${String.fromCharCode(65 + oIdx)}:</strong> ${opt.text}</div>
+                <div class="cn-inline" style="margin-top:2px;">${opt.cn}</div>
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback ${isDone ? 'ok' : ''}" id="fb-6a-${sIdx}">${isDone ? '✅ ' + p.whyRight : ''}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function pick6AOption(stageIdx, optIdx, btn) {
+    const opts = builder6AOptionOrders[stageIdx];
+    if (!opts || !opts[optIdx]) return;
+    const chosen = opts[optIdx];
+    const card = document.getElementById(`stage6a-card-${stageIdx}`);
+    const fb = document.getElementById(`fb-6a-${stageIdx}`);
+    speakText(chosen.text);
+
+    card.querySelectorAll(".choice-option-card").forEach(b => b.classList.remove("correct", "wrong"));
+
+    if (chosen.isCorrect) {
+      btn.classList.add("correct");
+      card.classList.add("stage-done");
+      fb.className = "feedback ok";
+      fb.textContent = "✅ Perfect choice! " + chosen.feedback;
+      const st = document.getElementById(`stage6a-status-${stageIdx}`);
+      if (st) {
+        st.textContent = "✅ Locked In! 已选对";
+        st.style.color = "#059669";
+      }
+      builder6ASelections[stageIdx] = true;
+      awardStar(`lvl6a-${current6ATopic}-${stageIdx}`);
+      update6APreview();
+    } else {
+      btn.classList.add("wrong");
+      fb.className = "feedback err";
+      fb.textContent = "💡 Not quite: " + chosen.feedback;
+    }
+  }
+
+  function update6APreview() {
+    const box = document.getElementById("builder6APreviewBody");
+    if (!box) return;
+    const topic = level6TopicsData[current6ATopic];
+    const solvedCount = Object.keys(builder6ASelections).length;
+
+    const linesHtml = topic.pieces.map((p, idx) => {
+      const meta = articleStructureMeta[idx];
+      if (builder6ASelections[idx]) {
+        if (idx === 0) {
+          return `<div style="margin-bottom:10px;"><span class="piece-tag">${meta.badge}</span><h3 style="margin:4px 0 6px; color:#1b4332; font-size:1.25rem;">${p.text}</h3><div class="cn-inline">${p.cn}</div></div>`;
+        }
+        return `<div style="margin-bottom:10px;"><span class="piece-tag">${meta.badge}</span><p style="margin:2px 0; font-weight:500;">${p.text}</p><div class="cn-inline">${p.cn}</div></div>`;
+      } else {
+        return `<div style="margin-bottom:8px; padding:8px 12px; border:1px dashed #cbd5e1; border-radius:8px; color:#94a3b8; font-size:0.92rem;">🔒 <strong>${meta.badge}</strong> — Choose the correct sentence in Step ${idx + 1} above to unlock this part!</div>`;
+      }
+    }).join("");
+
+    const banner = solvedCount === 5
+      ? `<div style="background:#dcfce7; border:1px solid #22c55e; color:#065f46; padding:10px 14px; border-radius:10px; font-weight:700; margin-bottom:12px;">🎉 Awesome! You assembled all 5 parts of the persuasive article in exact order (Title → Conclusion)! Click "Read Full Article" to listen!</div>`
+      : `<div style="font-size:0.9rem; color:#047857; margin-bottom:10px; font-weight:600;">Progress: ${solvedCount} / 5 parts unlocked in order</div>`;
+
+    box.innerHTML = banner + linesHtml;
+  }
+
+  function speakAssembled6A() {
+    const topic = level6TopicsData[current6ATopic];
+    const fullText = topic.pieces.map(p => p.text).join(" ");
+    speakText(fullText);
+    awardStar(`lvl6a-speak-${current6ATopic}`);
+  }
+
+  function resetBuilder6A() {
+    load6ATopic(current6ATopic);
+  }
+
+  // ---------- Part 6B Logic: Put Scrambled Sentence Pieces in Order (1. Title -> 5. Conclusion) ----------
+  let current6BTopic = "plastic";
+  let puzzle6BScrambled = [];
+  let puzzle6BSlotsState = [null, null, null, null, null];
+  let active6BSlotIdx = 0;
+
+  function initLevel6B() {
+    render6BTopicButtons();
+    load6BTopic("plastic");
+  }
+
+  function render6BTopicButtons() {
+    const grp = document.getElementById("puzzle6BTopicGroup");
+    if (!grp) return;
+    grp.innerHTML = Object.values(level6TopicsData).map(t => `
+      <button class="chip ${t.key === current6BTopic ? 'selected' : ''}" onclick="load6BTopic('${t.key}')">${t.tabLabel}</button>
+    `).join("");
+  }
+
+  function load6BTopic(topicKey) {
+    current6BTopic = topicKey;
+    puzzle6BSlotsState = [null, null, null, null, null];
+    active6BSlotIdx = 0;
+    const topic = level6TopicsData[topicKey];
+    puzzle6BScrambled = topic.pieces.map((p, idx) => ({
+      originalIdx: idx,
+      role: p.role,
+      text: p.text,
+      cn: p.cn,
+      whyRight: p.whyRight
+    }));
+    shuffleArrayInPlace(puzzle6BScrambled);
+    if (puzzle6BScrambled.every((item, idx) => item.originalIdx === idx)) {
+      puzzle6BScrambled.reverse();
+    }
+    render6BTopicButtons();
+    renderPuzzle6B();
+    const fb = document.getElementById("puzzle6BFeedback");
+    if (fb) {
+      fb.className = "feedback";
+      fb.textContent = "";
+    }
+  }
+
+  function shuffleArrayInPlace(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+
+  function reshufflePuzzle6B() {
+    load6BTopic(current6BTopic);
+  }
+
+  function clearPuzzle6BSlots() {
+    puzzle6BSlotsState = [null, null, null, null, null];
+    active6BSlotIdx = 0;
+    renderPuzzle6B();
+    const fb = document.getElementById("puzzle6BFeedback");
+    if (fb) {
+      fb.className = "feedback";
+      fb.textContent = "";
+    }
+  }
+
+  function renderPuzzle6B() {
+    const poolEl = document.getElementById("puzzle6BPool");
+    const slotsEl = document.getElementById("puzzle6BSlots");
+    if (!poolEl || !slotsEl) return;
+
+    const usedOriginalIndices = new Set(
+      puzzle6BSlotsState.filter(Boolean).map(item => item.originalIdx)
+    );
+
+    poolEl.innerHTML = puzzle6BScrambled.map((piece, pIdx) => {
+      const isUsed = usedOriginalIndices.has(piece.originalIdx);
+      return `
+        <div class="sentence-piece ${isUsed ? 'used' : ''}" onclick="placePieceInActiveSlot(${pIdx})">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="piece-tag">Piece #${pIdx + 1}</span>
+            <span style="font-size:0.8rem; color:var(--primary); font-weight:700;" onclick="speakText('${escAttr(piece.text)}', event)">🔊 Listen</span>
+          </div>
+          <div style="font-weight:600; font-size:0.95rem; color:#1f2937;">${piece.text}</div>
+          <div class="cn-inline" style="margin-top:4px;">${piece.cn.split('（')[0]}</div>
+        </div>
+      `;
+    }).join("");
+
+    slotsEl.innerHTML = articleStructureMeta.map((meta, sIdx) => {
+      const placed = puzzle6BSlotsState[sIdx];
+      const isActive = sIdx === active6BSlotIdx;
+      return `
+        <div class="order-slot ${isActive ? 'active-slot' : ''} ${placed ? 'filled' : ''}"
+             id="p6b-slot-${sIdx}"
+             onclick="select6BSlot(${sIdx})">
+          <div class="slot-header">
+            <span class="slot-step-badge">${meta.badge}</span>
+            <div class="slot-actions" onclick="event.stopPropagation();">
+              ${placed ? `
+                <button class="slot-mini-btn" title="Move Up 上移" onclick="move6BSlot(${sIdx}, -1)">↑</button>
+                <button class="slot-mini-btn" title="Move Down 下移" onclick="move6BSlot(${sIdx}, 1)">↓</button>
+                <button class="slot-mini-btn" title="Remove 移除" onclick="remove6BSlot(${sIdx})">✕</button>
+              ` : `<span style="font-size:0.78rem; color:#047857; font-weight:700;">${isActive ? '👈 Click a piece on the left!' : 'Click to select slot'}</span>`}
+            </div>
+          </div>
+          ${placed ? `
+            <div style="font-weight:600; font-size:0.95rem; color:#111827; margin-top:4px;">${placed.text}</div>
+            <div class="cn-inline" style="margin-top:2px;">${placed.cn.split('（')[0]}</div>
+          ` : `
+            <div style="font-size:0.86rem; color:#64748b; font-style:italic;">Clue: ${meta.clue}</div>
+          `}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function select6BSlot(sIdx) {
+    active6BSlotIdx = sIdx;
+    renderPuzzle6B();
+  }
+
+  function placePieceInActiveSlot(poolIdx) {
+    const piece = puzzle6BScrambled[poolIdx];
+    if (!piece) return;
+    speakText(piece.text);
+
+    puzzle6BSlotsState[active6BSlotIdx] = piece;
+
+    const nextEmpty = puzzle6BSlotsState.findIndex(s => s === null);
+    if (nextEmpty !== -1) {
+      active6BSlotIdx = nextEmpty;
+    }
+    renderPuzzle6B();
+  }
+
+  function remove6BSlot(sIdx) {
+    puzzle6BSlotsState[sIdx] = null;
+    active6BSlotIdx = sIdx;
+    renderPuzzle6B();
+  }
+
+  function move6BSlot(sIdx, delta) {
+    const targetIdx = sIdx + delta;
+    if (targetIdx < 0 || targetIdx >= 5) return;
+    const temp = puzzle6BSlotsState[sIdx];
+    puzzle6BSlotsState[sIdx] = puzzle6BSlotsState[targetIdx];
+    puzzle6BSlotsState[targetIdx] = temp;
+    active6BSlotIdx = targetIdx;
+    renderPuzzle6B();
+  }
+
+  function checkPuzzle6BOrder() {
+    const fb = document.getElementById("puzzle6BFeedback");
+    let correctCount = 0;
+    let firstWrongMsg = "";
+
+    for (let sIdx = 0; sIdx < 5; sIdx++) {
+      const slotEl = document.getElementById(`p6b-slot-${sIdx}`);
+      const placed = puzzle6BSlotsState[sIdx];
+      if (!slotEl) continue;
+      slotEl.classList.remove("slot-correct", "slot-wrong");
+
+      if (placed && placed.originalIdx === sIdx) {
+        slotEl.classList.add("slot-correct");
+        correctCount++;
+      } else {
+        slotEl.classList.add("slot-wrong");
+        if (!firstWrongMsg) {
+          const meta = articleStructureMeta[sIdx];
+          if (!placed) {
+            firstWrongMsg = `${meta.badge} is still empty! Remember: ${meta.clue}`;
+          } else {
+            firstWrongMsg = `Check ${meta.badge}: ${meta.clue}`;
+          }
+        }
+      }
+    }
+
+    if (correctCount === 5) {
+      fb.className = "feedback ok";
+      fb.textContent = "🎉 Brilliant! All 5 pieces are in the exact persuasive order (1. Title → 2. Intro → 3. Body 1 → 4. Body 2 → 5. Conclusion)! +2 Stars!";
+      awardStar(`lvl6b-${current6BTopic}-1`);
+      awardStar(`lvl6b-${current6BTopic}-2`);
+    } else {
+      fb.className = "feedback err";
+      fb.textContent = `💡 You got ${correctCount} / 5 in the right spot. ${firstWrongMsg}`;
+    }
+  }
+
+  function showPuzzle6BHint() {
+    for (let sIdx = 0; sIdx < 5; sIdx++) {
+      const current = puzzle6BSlotsState[sIdx];
+      if (!current || current.originalIdx !== sIdx) {
+        const existingSlot = puzzle6BSlotsState.findIndex(p => p && p.originalIdx === sIdx);
+        if (existingSlot !== -1) {
+          puzzle6BSlotsState[existingSlot] = null;
+        }
+        const rightPiece = puzzle6BScrambled.find(p => p.originalIdx === sIdx);
+        puzzle6BSlotsState[sIdx] = rightPiece;
+        const nextEmpty = puzzle6BSlotsState.findIndex(s => s === null);
+        active6BSlotIdx = nextEmpty !== -1 ? nextEmpty : sIdx;
+        renderPuzzle6B();
+        const fb = document.getElementById("puzzle6BFeedback");
+        if (fb) {
+          fb.className = "feedback ok";
+          fb.textContent = `💡 Hint placed for ${articleStructureMeta[sIdx].badge}: ${rightPiece.whyRight}`;
+        }
+        return;
+      }
+    }
+    checkPuzzle6BOrder();
+  }
+
+  function speakPuzzle6BArticle() {
+    const filled = puzzle6BSlotsState.filter(Boolean);
+    if (filled.length === 0) {
+      const topic = level6TopicsData[current6BTopic];
+      speakText(topic.pieces.map(p => p.text).join(" "));
+      return;
+    }
+    speakText(filled.map(p => p.text).join(" "));
+  }
+
+  initLevel6A();
+  initLevel6B();
+
 </script>
 </body>
 </html>
