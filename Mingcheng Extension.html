@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五年级数学模拟卷 · 第2~8题专项变式拓展训练（含智能判题）</title>
+  <style>
+    :root {
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #0077ed;
+      --apple-bg: #f5f5f7;
+      --apple-card: #ffffff;
+      --apple-text: #1d1d1f;
+      --apple-sub: #86868b;
+      --apple-border: #d2d2d7;
+      --apple-success-bg: #e8f5e9;
+      --apple-success-text: #1b5e20;
+      --apple-kp-bg: #f0f7ff;
+      --apple-kp-border: #0071e3;
+      --radius: 16px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--apple-bg);
+      color: var(--apple-text);
+      line-height: 1.65;
+      padding: 30px 16px 80px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 20px 0;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--apple-sub);
+      font-size: 15px;
+    }
+    .sticky-control {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 12px;
+      padding: 10px 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .score-summary {
+      display: flex;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      align-items: center;
+    }
+    .badge-correct { color: #137333; background: #e6f4ea; padding: 4px 10px; border-radius: 12px; }
+    .badge-wrong { color: #c5221f; background: #fce8e6; padding: 4px 10px; border-radius: 12px; }
+    .toggle-all-btn {
+      background: var(--apple-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .toggle-all-btn:hover {
+      background: var(--apple-blue-hover);
+    }
+    .question-card {
+      background: var(--apple-card);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s ease;
+    }
+    .question-card:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .q-badge {
+      background: #eef3fc;
+      color: var(--apple-blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .q-body {
+      flex: 1;
+    }
+    .original-ref {
+      font-size: 13px;
+      color: #86868b;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 14px 0 16px 0;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fbfbfd;
+      border: 1.5px solid var(--apple-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .option-item:hover {
+      background: #f0f4ff;
+      border-color: #709be0;
+      transform: translateY(-1px);
+    }
+    .option-item.selected {
+      background: #e8f0fe !important;
+      border-color: var(--apple-blue) !important;
+      box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.25);
+      font-weight: 600;
+    }
+    .option-item.correct-choice {
+      background: #e6f4ea !important;
+      border-color: #34a853 !important;
+      color: #137333 !important;
+      font-weight: 700;
+      box-shadow: 0 0 0 2.5px rgba(52, 168, 83, 0.3);
+    }
+    .option-item.wrong-choice {
+      background: #fce8e6 !important;
+      border-color: #ea4335 !important;
+      color: #c5221f !important;
+      font-weight: 700;
+      box-shadow: 0 0 0 2.5px rgba(234, 67, 53, 0.3);
+    }
+    .option-item.correct-answer-highlight {
+      border: 2px dashed #34a853 !important;
+      background: #f1f8f4 !important;
+      color: #137333 !important;
+      font-weight: 600;
+    }
+    .opt-radio {
+      accent-color: var(--apple-blue);
+      cursor: pointer;
+    }
+    .check-btn {
+      background: #f0f0f5;
+      color: var(--apple-blue);
+      border: 1px solid rgba(0,113,227,0.3);
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .check-btn:hover {
+      background: var(--apple-blue);
+      color: #ffffff;
+      border-color: var(--apple-blue);
+    }
+    .answer-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--apple-border);
+    }
+    .verdict-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+    .verdict-correct {
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #ceead6;
+    }
+    .verdict-wrong {
+      background: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #fad2cf;
+    }
+    .verdict-info {
+      background: #f1f3f4;
+      color: #3c4043;
+      border: 1px solid #dadce0;
+    }
+    .ans-tag {
+      display: inline-block;
+      background: var(--apple-success-bg);
+      color: var(--apple-success-text);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .solution-box {
+      font-size: 14px;
+      color: #333336;
+      line-height: 1.75;
+    }
+    .solution-box strong {
+      color: #111;
+    }
+    .knowledge-card {
+      background: var(--apple-kp-bg);
+      border-left: 4px solid var(--apple-kp-border);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: #164368;
+    }
+    .kp-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .formula {
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-style: italic;
+      color: #004085;
+      padding: 0 2px;
+    }
+    .svg-diagram {
+      display: block;
+      margin: 14px auto;
+      background: #fafafa;
+      border: 1px solid #e5e5ea;
+      border-radius: 8px;
+    }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .park-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--apple-border);
+      color: var(--apple-text);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: all 0.2s ease;
+    }
+    .park-home-btn:hover {
+      background: var(--apple-blue);
+      border-color: var(--apple-blue);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .page-tabs {
+      display: inline-flex;
+      background: #e5e5ea;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      margin: 6px auto 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .page-tab-btn {
+      border: none;
+      background: transparent;
+      color: #515154;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .page-tab-btn:hover {
+      color: var(--apple-text);
+    }
+    .page-tab-btn.active {
+      background: #ffffff;
+      color: var(--apple-blue);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .nav-btn {
+      background: #ffffff;
+      border: 1px solid var(--apple-border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--apple-text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: var(--apple-blue);
+      color: #ffffff;
+      border-color: var(--apple-blue);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-top-row">
+      <a href="index.html" class="park-home-btn" title="Back to Armyere's Learning Park">🏰 Park Home</a>
+      <a href="Mingcheng Entry Test.html" class="park-home-btn" title="返回明诚数学模拟卷正卷">⬅️ 返回模拟卷正卷</a>
+    </div>
+    <div class="page-tabs" role="tablist" aria-label="明诚数学模块切换">
+      <a href="Mingcheng Entry Test.html" class="page-tab-btn" role="tab" aria-selected="false">📝 模拟卷正卷 (Entry Test)</a>
+      <a href="Mingcheng Extension.html" class="page-tab-btn active" role="tab" aria-selected="true">🚀 第2~8题变式拓展 (Extension)</a>
+    </div>
+    <h1>明诚数学模拟卷 · 第 2 ~ 8 题变式拓展巩固</h1>
+    <div class="subtitle">举一反三 · 同题型能力迁移拔高 · 智能判题交互测试</div>
+    <div class="nav-bar">
+      <a class="nav-btn" href="#ext-q2">变式第 2 题 (带余除法)</a>
+      <a class="nav-btn" href="#ext-q3">变式第 3 题 (最大公因数)</a>
+      <a class="nav-btn" href="#ext-q4">变式第 4 题 (植树锯木)</a>
+      <a class="nav-btn" href="#ext-q5">变式第 5 题 (三视图标数)</a>
+      <a class="nav-btn" href="#ext-q6">变式第 6 题 (抽屉最不利)</a>
+      <a class="nav-btn" href="#ext-q7">变式第 7 题 (费用平摊)</a>
+      <a class="nav-btn" href="#ext-q8">变式第 8 题 (图形规律)</a>
+    </div>
+  </header>
+
+  <div class="sticky-control">
+    <div class="score-summary">
+      <span>📊 即时评测统计：</span>
+      <span class="badge-correct" id="scoreCorrect">正确: 0</span>
+      <span class="badge-wrong" id="scoreWrong">错误: 0</span>
+      <span style="color: #666;" id="scoreRate">正确率: 0%</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="toggle-all-btn" style="background:#6e6e73;" onclick="resetAllAnswers()">🔄 清空重测</button>
+      <button class="toggle-all-btn" onclick="toggleAllCards()">展开全部解析</button>
+    </div>
+  </div>
+
+  <!-- 变式 2 -->
+  <div id="ext-q2" class="question-card" data-qtype="choice" data-correct="B">
+    <div class="q-header">
+      <span class="q-badge">变式第 2 题</span>
+      <div class="q-body">
+        若自然数 <span class="formula">A ÷ B = 7 …… 6</span>，且 <span class="formula">A、B</span> 都是非 0 的自然数，那么 <span class="formula">A</span> 的最小值是（ ）。
+        <div class="original-ref">🎯 原题母题考点：有余数除法中“除数与余数的大小关系”及被除数极小值问题</div>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="option-item" data-opt="A">
+        <input type="radio" name="sim_q2" value="A" class="opt-radio">
+        <span>A. 48</span>
+      </label>
+      <label class="option-item" data-opt="B">
+        <input type="radio" name="sim_q2" value="B" class="opt-radio">
+        <span>B. 55</span>
+      </label>
+      <label class="option-item" data-opt="C">
+        <input type="radio" name="sim_q2" value="C" class="opt-radio">
+        <span>C. 42</span>
+      </label>
+      <label class="option-item" data-opt="D">
+        <input type="radio" name="sim_q2" value="D" class="opt-radio">
+        <span>D. 49</span>
+      </label>
+    </div>
+    <button class="check-btn" onclick="judgeAndToggle(this)">💡 查看答案与解析 (Check Answer)</button>
+    <div class="answer-panel">
+      <div class="ans-tag">正确答案：B (55)</div>
+      <div class="solution-box">
+        <strong>【解析与步骤】：</strong><br>
+        1. 在带余除法中，<strong>除数必须严格大于余数</strong>，即 <span class="formula">B > 6</span>；<br>
+        2. 题目要求被除数 <span class="formula">A</span> 最小，因此除数 <span class="formula">B</span> 必须取大于 6 的最小正整数，即 <span class="formula">B = 7</span>；<br>
+        3. 根据求被除数公式：<span class="formula">被除数 = 商 × 除数 + 余数</span>；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="formula">A = 7 × 7 + 6 = 49 + 6 = 55</span>。<br>
+        故 <span class="formula">A</span> 最小是 55。
+      </div>
+      <div class="knowledge-card">
+        <div class="kp-title">📌 核心解法归纳：带余除法极值问题</div>
+        • 黄金法宝：<span class="formula">除数 ≥ 余数 + 1</span>。<br>
+        • 当余数确定时，除数最小值为 <span class="formula">余数 + 1</span>；代入计算即可求出被除数的最小值。
+      </div>
+    </div>
+  </div>
+
+  <!-- 变式 3 -->
+  <div id="ext-q3" class="question-card" data-qtype="choice" data-correct="B">
+    <div class="q-header">
+      <span class="q-badge">变式第 3 题</span>
+      <div class="q-body">
+        已知自然数 <span class="formula">M = 2² × 3³ × 5</span>，<span class="formula">N = 2³ × 3² × 7</span>，那么 <span class="formula">M、N</span> 的最大公因数是（ ）。
+        <div class="original-ref">🎯 原题母题考点：分解质因数法求两个数的最大公因数（GCD）与最小公倍数（LCM）</div>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="option-item" data-opt="A">
+        <input type="radio" name="sim_q3" value="A" class="opt-radio">
+        <span>A. 18</span>
+      </label>
+      <label class="option-item" data-opt="B">
+        <input type="radio" name="sim_q3" value="B" class="opt-radio">
+        <span>B. 36</span>
+      </label>
+      <label class="option-item" data-opt="C">
+        <input type="radio" name="sim_q3" value="C" class="opt-radio">
+        <span>C. 72</span>
+      </label>
+      <label class="option-item" data-opt="D">
+        <input type="radio" name="sim_q3" value="D" class="opt-radio">
+        <span>D. 108</span>
+      </label>
+    </div>
+    <button class="check-btn" onclick="judgeAndToggle(this)">💡 查看答案与解析 (Check Answer)</button>
+    <div class="answer-panel">
+      <div class="ans-tag">正确答案：B (36)</div>
+      <div class="solution-box">
+        <strong>【解析与步骤】：</strong><br>
+        1. <strong>观察公共质因数</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="formula">M = 2² × 3³ × 5</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="formula">N = 2³ × 3² × 7</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;两数的公共质因数只有 2 和 3（5 和 7 是独有的）；<br>
+        2. <strong>最大公因数取各公共质因数的“最低次幂”</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 质因数 2 的幂次分别为 2 和 3，最低次幂为 <span class="formula">2²</span>；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 质因数 3 的幂次分别为 3 和 2，最低次幂为 <span class="formula">3²</span>；<br>
+        3. <strong>乘积即为最大公因数</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="formula">最大公因数 = 2² × 3² = 4 × 9 = 36</span>。
+      </div>
+      <div class="knowledge-card">
+        <div class="kp-title">📌 核心解法归纳：质因数指数法则</div>
+        • <strong>求最大公因数（GCD）</strong>：取公有质因数的<strong>较小指数</strong>相乘。<br>
+        • <strong>求最小公倍数（LCM）</strong>：取所有质因数的<strong>较大指数</strong>相乘（本题最小公倍数为 <span class="formula">2³ × 3³ × 5 × 7 = 7560</span>）。
+      </div>
+    </div>
+  </div>
+
+  <!-- 变式 4 -->
+  <div id="ext-q4" class="question-card" data-qtype="choice" data-correct="B">
+    <div class="q-header">
+      <span class="q-badge">变式第 4 题</span>
+      <div class="q-body">
+        把一根木料锯成 5 段用了 12 分钟（每锯一次的时间相同）。照这样计算，如果要将这根木料锯成 10 段，一共需要（ ）分钟。
+        <div class="original-ref">🎯 原题母题考点：植树问题变式（两端都不植树）之“锯木头次数与段数关系”</div>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="option-item" data-opt="A">
+        <input type="radio" name="sim_q4" value="A" class="opt-radio">
+        <span>A. 24</span>
+      </label>
+      <label class="option-item" data-opt="B">
+        <input type="radio" name="sim_q4" value="B" class="opt-radio">
+        <span>B. 27</span>
+      </label>
+      <label class="option-item" data-opt="C">
+        <input type="radio" name="sim_q4" value="C" class="opt-radio">
+        <span>C. 30</span>
+      </label>
+      <label class="option-item" data-opt="D">
+        <input type="radio" name="sim_q4" value="D" class="opt-radio">
+        <span>D. 20</span>
+      </label>
+    </div>
+    <button class="check-btn" onclick="judgeAndToggle(this)">💡 查看答案与解析 (Check Answer)</button>
+    <div class="answer-panel">
+      <div class="ans-tag">正确答案：B (27 分钟)</div>
+      <div class="solution-box">
+        <strong>【解析与步骤】：</strong><br>
+        1. <strong>找准每次锯木头所需时间</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;锯成 5 段只需锯 <span class="formula">5 - 1 = 4</span> 刀（次）；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;4 次总耗时 12 分钟，则锯 1 刀需要：<span class="formula">12 ÷ 4 = 3</span> 分钟；<br>
+        2. <strong>计算目标段数所需的次数</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;要锯成 10 段，需要锯 <span class="formula">10 - 1 = 9</span> 刀；<br>
+        3. <strong>计算总时间</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;总时间 = <span class="formula">9 × 3 = 27</span> 分钟。<br>
+        <em>（常见错误：误直接按比例 <span class="formula">12 ÷ 5 × 10 = 24</span> 分钟，漏扣了段数与刀数的差）</em>。
+      </div>
+      <div class="knowledge-card">
+        <div class="kp-title">📌 核心解法归纳：植树问题间隔数模型</div>
+        • 公式：<span class="formula">锯木次数 = 锯得段数 - 1</span>。<br>
+        • 同类经典模型：爬楼梯（<span class="formula">所爬层数 = 楼层数 - 1</span>）、敲钟（<span class="formula">间隔数 = 敲钟次数 - 1</span>）。
+      </div>
+    </div>
+  </div>
+
+  <!-- 变式 5 -->
+  <div id="ext-q5" class="question-card" data-qtype="choice" data-correct="A">
+    <div class="q-header">
+      <span class="q-badge">变式第 5 题</span>
+      <div class="q-body">
+        由 8 个相同的小立方体搭成的几何体，从上面看（俯视）的形状如下图所示，方格中的数字表示该位置上叠加的小立方体个数：
+        <svg class="svg-diagram" width="220" height="150" viewBox="0 0 220 150">
+          <text x="110" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">从上面看的形状（俯视图）</text>
+          <!-- 3 columns, 2 rows -->
+          <!-- Row 1: col1=1, col2=2, col3=1 -->
+          <rect x="35" y="35" width="45" height="45" fill="#f0f7ff" stroke="#0071e3" stroke-width="2"/>
+          <text x="57" y="64" font-size="20" font-weight="bold" fill="#0071e3" text-anchor="middle">1</text>
+          
+          <rect x="85" y="35" width="45" height="45" fill="#f0f7ff" stroke="#0071e3" stroke-width="2"/>
+          <text x="107" y="64" font-size="20" font-weight="bold" fill="#0071e3" text-anchor="middle">2</text>
+          
+          <rect x="135" y="35" width="45" height="45" fill="#f0f7ff" stroke="#0071e3" stroke-width="2"/>
+          <text x="157" y="64" font-size="20" font-weight="bold" fill="#0071e3" text-anchor="middle">1</text>
+
+          <!-- Row 2: col1=0 (none), col2=3, col3=1 -->
+          <rect x="85" y="85" width="45" height="45" fill="#f0f7ff" stroke="#0071e3" stroke-width="2"/>
+          <text x="107" y="114" font-size="20" font-weight="bold" fill="#0071e3" text-anchor="middle">3</text>
+          
+          <rect x="135" y="85" width="45" height="45" fill="#f0f7ff" stroke="#0071e3" stroke-width="2"/>
+          <text x="157" y="114" font-size="20" font-weight="bold" fill="#0071e3" text-anchor="middle">1</text>
+        </svg>
+        那么从<strong>正面</strong>（主视图）观察该几何体，看到的图形各列方块的高度依次是（ ）。
+        <div class="original-ref">🎯 原题母题考点：三视图与空间投影规律（俯视图标数法求主视图）</div>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="option-item" data-opt="A">
+        <input type="radio" name="sim_q5" value="A" class="opt-radio">
+        <span>A. 3列：左列 1，中列 3，右列 1</span>
+      </label>
+      <label class="option-item" data-opt="B">
+        <input type="radio" name="sim_q5" value="B" class="opt-radio">
+        <span>B. 3列：左列 1，中列 2，右列 1</span>
+      </label>
+      <label class="option-item" data-opt="C">
+        <input type="radio" name="sim_q5" value="C" class="opt-radio">
+        <span>C. 2列：左列 3，右列 2</span>
+      </label>
+      <label class="option-item" data-opt="D">
+        <input type="radio" name="sim_q5" value="D" class="opt-radio">
+        <span>D. 3列：左列 2，中列 3，右列 2</span>
+      </label>
+    </div>
+    <button class="check-btn" onclick="judgeAndToggle(this)">💡 查看答案与解析 (Check Answer)</button>
+    <div class="answer-panel">
+      <div class="ans-tag">正确答案：A (左1，中3，右1)</div>
+      <div class="solution-box">
+        <strong>【解析与步骤】：</strong><br>
+        1. <strong>确定正面看到的列数</strong>：俯视图共有 3 列，因此正面看也是 3 列；<br>
+        2. <strong>取每列前后方向上的最大数（最高高度）</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• <strong>第 1 列（左列）</strong>：前排没有，后排有 1 个，最高为 <span class="formula">1</span>；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• <strong>第 2 列（中列）</strong>：前排有 3 个，后排有 2 个，最高取最大值 <span class="formula">max(3, 2) = 3</span>；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• <strong>第 3 列（右列）</strong>：前排有 1 个，后排有 1 个，最高为 <span class="formula">max(1, 1) = 1</span>；<br>
+        3. 综合三列高度，正面看到的轮廓是：<strong>左列 1 层，中列 3 层，右列 1 层</strong>。对应选项 A。
+      </div>
+      <div class="knowledge-card">
+        <div class="kp-title">📌 核心解法归纳：俯视图标数法秒杀三视图</div>
+        • <strong>看主视图（正面）</strong>：找每一列的<strong>最大数字</strong>；<br>
+        • <strong>看左视图（侧面）</strong>：找每一行的<strong>最大数字</strong>。
+      </div>
+    </div>
+  </div>
+
+  <!-- 变式 6 -->
+  <div id="ext-q6" class="question-card" data-qtype="choice" data-correct="D">
+    <div class="q-header">
+      <span class="q-badge">变式第 6 题</span>
+      <div class="q-body">
+        不透明的盒子里有红、白、黑三种颜色的手套（不分左右手）各 16 只。在看不见的情况下，至少从中取出（ ）只手套，才能保证取到两双颜色不同的手套？
+        <div class="original-ref">🎯 原题母题考点：抽屉原理之“最不利原则（极端假设法）”</div>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="option-item" data-opt="A">
+        <input type="radio" name="sim_q6" value="A" class="opt-radio">
+        <span>A. 4</span>
+      </label>
+      <label class="option-item" data-opt="B">
+        <input type="radio" name="sim_q6" value="B" class="opt-radio">
+        <span>B. 17</span>
+      </label>
+      <label class="option-item" data-opt="C">
+        <input type="radio" name="sim_q6" value="C" class="opt-radio">
+        <span>C. 18</span>
+      </label>
+      <label class="option-item" data-opt="D">
+        <input type="radio" name="sim_q6" value="D" class="opt-radio">
+        <span>D. 19</span>
+      </label>
+    </div>
+    <button class="check-btn" onclick="judgeAndToggle(this)">💡 查看答案与解析 (Check Answer)</button>
+    <div class="answer-panel">
+      <div class="ans-tag">正确答案：D (19 只)</div>
+      <div class="solution-box">
+        <strong>【解析与步骤】：</strong><br>
+        目标是保证凑出<strong>“两双不同颜色”</strong>的手套。<br>
+        考虑“离目标最近却偏偏达不到目标”的最倒霉极限情况（最不利原则）：
+        <ol>
+          <li>最倒霉时，我们先把某一种颜色的手套<strong>全部摸光</strong>（比如 16 只红手套全摸出），此时我们手中只有红色成双，还差第二双其他颜色的手套；</li>
+          <li>此时盒子里只剩白色和黑色手套。接下来继续摸，最倒霉的情况是：摸出来的手套<strong>无法成双</strong>！也就是白手套摸了 1 只，黑手套也只摸了 1 只（各取 1 只单只）；</li>
+          <li>此时累计已经摸了：<span class="formula">16（红） + 1（白） + 1（黑） = 18</span> 只手套，手中依然无法凑出第二双不同颜色的手套；</li>
+          <li>此时只要再多摸出任意 <strong>1 只</strong>，无论它是白是黑，必定能和前面单只的配成第二双不同颜色的手套！</li>
+        </ol>
+        因此至少需要摸：<span class="formula">18 + 1 = 19</span> 只。
+      </div>
+      <div class="knowledge-card">
+        <div class="kp-title">📌 核心解法归纳：最不利原则构造法</div>
+        解题铁律：<strong>把所有能阻碍成功的倒霉情况全部算尽 + 1 = 必然成功</strong>。<br>
+        “两双不同色”的阻碍链条：先吃满一种颜色所有的手套 &rarr; 剩余颜色各摸1只单只 &rarr; 最后再加1只形成配对。
+      </div>
+    </div>
+  </div>
+
+  <!-- 变式 7 -->
+  <div id="ext-q7" class="question-card" data-qtype="choice" data-correct="B">
+    <div class="q-header">
+      <span class="q-badge">变式第 7 题</span>
+      <div class="q-body">
+        甲、乙、丙、丁四位同学合租一间自习室并平摊租金。期末丁同学因为提前回家只住了 2 天，结果甲住了 8 天，乙住了 7 天，丙住了 7 天。丁拿出 480 元补偿给甲、乙、丙三人，若按实际居住天数公平结算，甲应该分得（ ）元。
+        <div class="original-ref">🎯 原题母题考点：合作平均分摊与劳务补偿多劳多得计算模型</div>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="option-item" data-opt="A">
+        <input type="radio" name="sim_q7" value="A" class="opt-radio">
+        <span>A. 160</span>
+      </label>
+      <label class="option-item" data-opt="B">
+        <input type="radio" name="sim_q7" value="B" class="opt-radio">
+        <span>B. 240</span>
+      </label>
+      <label class="option-item" data-opt="C">
+        <input type="radio" name="sim_q7" value="C" class="opt-radio">
+        <span>C. 320</span>
+      </label>
+      <label class="option-item" data-opt="D">
+        <input type="radio" name="sim_q7" value="D" class="opt-radio">
+        <span>D. 200</span>
+      </label>
+    </div>
+    <button class="check-btn" onclick="judgeAndToggle(this)">💡 查看答案与解析 (Check Answer)</button>
+    <div class="answer-panel">
+      <div class="ans-tag">正确答案：B (240 元)</div>
+      <div class="solution-box">
+        <strong>【解析与步骤】：</strong><br>
+        1. <strong>计算总居住天数与人均标准</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;四人实际一共住了：<span class="formula">8 + 7 + 7 + 2 = 24</span> 天；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;四人平摊，每人本应住：<span class="formula">24 ÷ 4 = 6</span> 天；<br>
+        2. <strong>分析各人相比 6 天标准的多住与少住</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 丁只住了 2 天，少住了 <span class="formula">6 - 2 = 4</span> 天；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 丙住了 7 天，多住了 <span class="formula">7 - 6 = 1</span> 天；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 乙住了 7 天，多住了 <span class="formula">7 - 6 = 1</span> 天；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 甲住了 8 天，多住了 <span class="formula">8 - 6 = 2</span> 天；<br>
+        3. <strong>计算每天折算金额与甲分得的补偿款</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;丁少住的 4 天共拿出 480 元补偿，每天折算为：<span class="formula">480 ÷ 4 = 120</span> 元/天；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;甲替丁多住了 2 天，应分得：<span class="formula">2 × 120 = 240</span> 元。<br>
+        <em>（验算：甲拿240元，乙拿120元，丙拿120元，合计正好为480元）</em>。
+      </div>
+      <div class="knowledge-card">
+        <div class="kp-title">📌 核心解法归纳：费用分摊解题模型</div>
+        绝对不能直接按干活或居住总天数比例（8:7:7）去分这笔钱！因为每个人首先都要承担属于自己的平均份额（6天），只有<strong>“超过平均份额的部分”</strong>才有资格参与补偿款的分配。
+      </div>
+    </div>
+  </div>
+
+  <!-- 变式 8 -->
+  <div id="ext-q8" class="question-card" data-qtype="choice" data-correct="B">
+    <div class="q-header">
+      <span class="q-badge">变式第 8 题</span>
+      <div class="q-body">
+        学校举办科技节，搭建单顶展台需要 14 根铝合金支架。若将展台像下图一样连续串联搭建，每相邻两顶展台可以共用 1 个连接侧面（共用 4 根支架）。
+        <svg class="svg-diagram" width="360" height="110" viewBox="0 0 360 110">
+          <text x="180" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">展台串联结构示意图</text>
+          <!-- Stand 1 -->
+          <rect x="30" y="35" width="80" height="55" fill="none" stroke="#0071e3" stroke-width="2.5"/>
+          <line x1="30" y1="35" x2="110" y2="90" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="70" y="68" font-size="12" fill="#0071e3" text-anchor="middle">展台 1</text>
+          
+          <!-- Shared Side 1 -->
+          <line x1="110" y1="35" x2="110" y2="90" stroke="#ff3b30" stroke-width="4"/>
+          
+          <!-- Stand 2 -->
+          <rect x="110" y="35" width="80" height="55" fill="none" stroke="#0071e3" stroke-width="2.5"/>
+          <text x="150" y="68" font-size="12" fill="#0071e3" text-anchor="middle">展台 2</text>
+          
+          <!-- Shared Side 2 -->
+          <line x1="190" y1="35" x2="190" y2="90" stroke="#ff3b30" stroke-width="4"/>
+          
+          <!-- Stand 3 -->
+          <rect x="190" y="35" width="80" height="55" fill="none" stroke="#0071e3" stroke-width="2.5"/>
+          <text x="230" y="68" font-size="12" fill="#0071e3" text-anchor="middle">展台 3</text>
+          
+          <text x="305" y="68" font-size="16" fill="#666">……</text>
+        </svg>
+        那么照这样连续串联搭建 25 顶这样的展台，一共需要（ ）根铝合金支架。
+        <div class="original-ref">🎯 原题母题考点：图形拼接规律与等差数列模型（公共边/结合面递减模型）</div>
+      </div>
+    </div>
+    <div class="options-grid">
+      <label class="option-item" data-opt="A">
+        <input type="radio" name="sim_q8" value="A" class="opt-radio">
+        <span>A. 350</span>
+      </label>
+      <label class="option-item" data-opt="B">
+        <input type="radio" name="sim_q8" value="B" class="opt-radio">
+        <span>B. 254</span>
+      </label>
+      <label class="option-item" data-opt="C">
+        <input type="radio" name="sim_q8" value="C" class="opt-radio">
+        <span>C. 250</span>
+      </label>
+      <label class="option-item" data-opt="D">
+        <input type="radio" name="sim_q8" value="D" class="opt-radio">
+        <span>D. 244</span>
+      </label>
+    </div>
+    <button class="check-btn" onclick="judgeAndToggle(this)">💡 查看答案与解析 (Check Answer)</button>
+    <div class="answer-panel">
+      <div class="ans-tag">正确答案：B (254 根)</div>
+      <div class="solution-box">
+        <strong>【解析与步骤】：</strong><br>
+        1. <strong>观察图形递增规律</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 搭建第 1 顶展台需要：<span class="formula">14</span> 根；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 搭建第 2 顶展台时，因为共用了结合面的 4 根支架，只需再增加 <span class="formula">14 - 4 = 10</span> 根支架；<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• 以后每多串搭一顶展台，都同样只需增加 <span class="formula">10</span> 根支架；<br>
+        2. <strong>推导第 n 顶的通项公式</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;搭建 <span class="formula">n</span> 顶展台所需的支架总数：<span class="formula">N = 14 + (n - 1) × 10</span>；<br>
+        3. <strong>代入计算 25 顶展台</strong>：<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="formula">N = 14 + (25 - 1) × 10 = 14 + 24 × 10 = 14 + 240 = 254</span> 根。
+      </div>
+      <div class="knowledge-card">
+        <div class="kp-title">📌 核心解法归纳：图形拼接等差数列规律</div>
+        • 公式：<span class="formula">总数 = 第一顶基础数量 + (总顶数 - 1) × 每次递增数量</span>。<br>
+        • 其中每次递增量 = <span class="formula">单顶总量 - 结合处共用量</span>。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let stats = { correct: 0, wrong: 0 };
+
+  // 选项点击事件监听与状态同步
+  document.addEventListener('change', function(e) {
+    if (e.target && e.target.classList.contains('opt-radio')) {
+      const card = e.target.closest('.question-card');
+      if (card) {
+        card.dataset.userChoice = e.target.value;
+        card.querySelectorAll('.option-item').forEach(item => {
+          item.classList.remove('selected', 'correct-choice', 'wrong-choice', 'correct-answer-highlight');
+        });
+        const parentLabel = e.target.closest('.option-item');
+        if (parentLabel) parentLabel.classList.add('selected');
+        
+        const oldBanner = card.querySelector('.verdict-banner');
+        if (oldBanner) oldBanner.remove();
+      }
+    }
+  });
+
+  // 核对答案与展开解析
+  function judgeAndToggle(btn) {
+    const card = btn.closest('.question-card');
+    const panel = card.querySelector('.answer-panel');
+    const isHidden = window.getComputedStyle(panel).display === 'none';
+
+    if (!isHidden) {
+      panel.style.display = 'none';
+      btn.textContent = '💡 查看答案与解析 (Check Answer)';
+      btn.style.background = '#f0f0f5';
+      btn.style.color = 'var(--apple-blue)';
+      return;
+    }
+
+    const qType = card.dataset.qtype;
+    const correctAns = (card.dataset.correct || '').trim().toUpperCase();
+    
+    let banner = card.querySelector('.verdict-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.className = 'verdict-banner';
+      panel.insertBefore(banner, panel.firstChild);
+    }
+
+    if (qType === 'choice') {
+      const checkedRadio = card.querySelector('input[type="radio"]:checked');
+      const userChoice = (checkedRadio ? checkedRadio.value : (card.dataset.userChoice || '')).trim().toUpperCase();
+      const options = card.querySelectorAll('.option-item');
+
+      options.forEach(item => {
+        item.classList.remove('correct-choice', 'wrong-choice', 'correct-answer-highlight');
+      });
+
+      if (!userChoice) {
+        banner.className = 'verdict-banner verdict-info';
+        banner.innerHTML = `ℹ️ <strong>未作答直接查看：</strong>正确答案是 <strong>${correctAns}</strong>（请看下方详尽解析与知识点总结）`;
+        options.forEach(item => {
+          if (item.dataset.opt === correctAns) item.classList.add('correct-answer-highlight');
+        });
+      } else if (userChoice === correctAns) {
+        banner.className = 'verdict-banner verdict-correct';
+        banner.innerHTML = `🎉 <strong>回答正确！</strong>你的选择是 <strong>${userChoice}</strong>，完全正确！`;
+        options.forEach(item => {
+          if (item.dataset.opt === userChoice) item.classList.add('correct-choice');
+        });
+        if (!card.dataset.judged) {
+          stats.correct++;
+          card.dataset.judged = 'true';
+        }
+      } else {
+        banner.className = 'verdict-banner verdict-wrong';
+        banner.innerHTML = `❌ <strong>回答错误！</strong>你的选择是 <strong>${userChoice}</strong>，正确答案应为 <strong>${correctAns}</strong>。`;
+        options.forEach(item => {
+          if (item.dataset.opt === userChoice) item.classList.add('wrong-choice');
+          if (item.dataset.opt === correctAns) item.classList.add('correct-answer-highlight');
+        });
+        if (!card.dataset.judged) {
+          stats.wrong++;
+          card.dataset.judged = 'true';
+        }
+      }
+    }
+
+    updateScoreBoard();
+    panel.style.display = 'block';
+    btn.textContent = '🙈 收起答案与解析';
+    btn.style.background = '#6e6e73';
+    btn.style.color = '#ffffff';
+  }
+
+  function updateScoreBoard() {
+    const total = stats.correct + stats.wrong;
+    const rate = total > 0 ? Math.round((stats.correct / total) * 100) : 0;
+    document.getElementById('scoreCorrect').textContent = `正确: ${stats.correct}`;
+    document.getElementById('scoreWrong').textContent = `错误: ${stats.wrong}`;
+    document.getElementById('scoreRate').textContent = `正确率: ${rate}% (已判 ${total} 题)`;
+  }
+
+  function resetAllAnswers() {
+    if (!confirm('确定要清空所有选项并重置计分吗？')) return;
+    stats = { correct: 0, wrong: 0 };
+    updateScoreBoard();
+    document.querySelectorAll('.question-card').forEach(card => {
+      delete card.dataset.userChoice;
+      delete card.dataset.judged;
+      const radio = card.querySelector('input[type="radio"]:checked');
+      if (radio) radio.checked = false;
+      card.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected', 'correct-choice', 'wrong-choice', 'correct-answer-highlight');
+      });
+      const banner = card.querySelector('.verdict-banner');
+      if (banner) banner.remove();
+      const panel = card.querySelector('.answer-panel');
+      if (panel) panel.style.display = 'none';
+      const btn = card.querySelector('.check-btn');
+      if (btn) {
+        btn.textContent = '💡 查看答案与解析 (Check Answer)';
+        btn.style.background = '#f0f0f5';
+        btn.style.color = 'var(--apple-blue)';
+      }
+    });
+  }
+
+  let isAllExpanded = false;
+  function toggleAllCards() {
+    isAllExpanded = !isAllExpanded;
+    const cards = document.querySelectorAll('.question-card');
+    const toggleBtn = document.querySelector('.toggle-all-btn:not([style*="background:#6e6e73"])');
+    cards.forEach(card => {
+      const panel = card.querySelector('.answer-panel');
+      const btn = card.querySelector('.check-btn');
+      if (panel && btn) {
+        if (isAllExpanded) {
+          panel.style.display = 'block';
+          btn.textContent = '🙈 收起答案与解析';
+          btn.style.background = '#6e6e73';
+          btn.style.color = '#ffffff';
+        } else {
+          panel.style.display = 'none';
+          btn.textContent = '💡 查看答案与解析 (Check Answer)';
+          btn.style.background = '#f0f0f5';
+          btn.style.color = 'var(--apple-blue)';
+        }
+      }
+    });
+    if (toggleBtn) toggleBtn.textContent = isAllExpanded ? '收起全部解析' : '展开全部解析';
+  }
+</script>
+
+</body>
+</html>
