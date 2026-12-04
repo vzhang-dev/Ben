@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 5 Reading Practice: Cambridge PET & TOEFL Junior (20 Questions)</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card-bg: #ffffff;
+      --text: #2d3436;
+      --text-muted: #636e72;
+      --pet-color: #0984e3;
+      --pet-bg: #ebf5fb;
+      --tj-color: #6c5ce7;
+      --tj-bg: #f1f0fc;
+      --correct: #00b894;
+      --correct-bg: #e6faf5;
+      --wrong: #d63031;
+      --wrong-bg: #fdeeee;
+      --border: #dfe6e9;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .park-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .park-home-btn:hover {
+      background: var(--pet-color);
+      border-color: var(--pet-color);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .badge-grade {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #0984e3, #6c5ce7);
+      padding: 5px 18px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #2d3436;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Score Tracker Bar */
+    .score-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .score-info {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .score-info span {
+      color: var(--pet-color);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8f9fa;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Section divider */
+    .section-banner {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 28px 0 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-banner.pet {
+      border-left: 6px solid var(--pet-color);
+      background: linear-gradient(to right, #f2f8fd, #fff);
+    }
+
+    .section-banner.tj {
+      border-left: 6px solid var(--tj-color);
+      background: linear-gradient(to right, #f5f4fd, #fff);
+    }
+
+    .section-banner h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .section-banner p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: transform 0.15s ease;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f2f6;
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      font-size: 15px;
+      color: #2d3436;
+    }
+
+    .tag-exam {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .tag-pet {
+      background: var(--pet-bg);
+      color: var(--pet-color);
+    }
+
+    .tag-tj {
+      background: var(--tj-bg);
+      color: var(--tj-color);
+    }
+
+    .q-type {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Reading passage boxes */
+    .passage-box {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .passage-notice {
+      background: #fafafc;
+      border: 1.5px dashed var(--border);
+    }
+
+    .passage-story {
+      background: #fdfefe;
+      border-left: 4px solid #74b9ff;
+    }
+
+    .passage-science {
+      background: #faf9fe;
+      border-left: 4px solid var(--tj-color);
+    }
+
+    .q-prompt {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 12px 0 10px;
+      color: #2d3436;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+
+    .opt-label:hover {
+      border-color: #b2bec3;
+      background: #fbfbfb;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .text-input-field {
+      width: 100%;
+      max-width: 260px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .text-input-field:focus {
+      border-color: var(--pet-color);
+    }
+
+    /* Actions */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-confirm {
+      padding: 8px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: #2d3436;
+      transition: all 0.15s;
+    }
+
+    .btn-confirm:hover {
+      opacity: 0.9;
+    }
+
+    .btn-confirm:active {
+      transform: scale(0.98);
+    }
+
+    .btn-reset {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #f1f2f6;
+      color: var(--text);
+    }
+
+    /* Feedback */
+    .feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: var(--correct-bg);
+      border: 1px solid var(--correct);
+      color: #0b6b55;
+    }
+
+    .feedback-box.wrong {
+      display: block;
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong);
+      color: #9c140c;
+    }
+
+    .feedback-box .ans-head {
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .feedback-box .exp-text {
+      color: #4b6584;
+      font-size: 13px;
+    }
+
+    .opt-label.is-correct {
+      border-color: var(--correct) !important;
+      background: var(--correct-bg) !important;
+      color: #0b6b55;
+      font-weight: 600;
+    }
+
+    .opt-label.is-wrong {
+      border-color: var(--wrong) !important;
+      background: var(--wrong-bg) !important;
+      color: #9c140c;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-top-row">
+      <a href="index.html" class="park-home-btn" title="Back to Armyere's Learning Park">🏰 Park Home</a>
+    </div>
+    <div class="badge-grade">Grade 5 Comprehensive Practice • 20 Questions</div>
+    <h1>Cambridge PET & TOEFL Junior Reading</h1>
+    <p class="subtitle">Complete all 20 age-appropriate sample questions. Click <strong>Confirm Answer</strong> on each card to view immediate feedback and detailed explanations.</p>
+  </header>
+
+  <!-- Score / Filter Sticky Header -->
+  <div class="score-bar">
+    <div class="score-info">
+      Session Progress: <span id="answered-count">0</span> / 20 Completed
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-btn active" onclick="filterView('all', this)">All (20)</button>
+      <button class="filter-btn" onclick="filterView('pet', this)">PET (10)</button>
+      <button class="filter-btn" onclick="filterView('tj', this)">TOEFL Junior (10)</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 1: CAMBRIDGE B1 PET (QUESTIONS 1 - 10)                           -->
+  <!-- ========================================================================= -->
+
+  <div class="section-banner pet group-pet">
+    <div>
+      <h2>📘 Part I: Cambridge B1 Preliminary (PET) — Questions 1 to 10</h2>
+      <p>Practical real-life English: notices, hobby matching, narrative gaps, word choices, and open grammar fill-ins.</p>
+    </div>
+  </div>
+
+  <!-- Q1 (PET Part 1) -->
+  <div class="q-card group-pet" id="card_1">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q1</span>
+        <span class="tag-exam tag-pet">PET Part 1</span>
+      </div>
+      <span class="q-type">Short Notice (3-Choice)</span>
+    </div>
+    <div class="passage-box passage-notice">
+      📋 <strong>Note on the Grade 5 Art Room Door:</strong><br>
+      <em>"All students making clay sculptures must label their work before Friday. Any unlabelled pots will be cleared away to make space for the weekend exhibition."</em>
+    </div>
+    <div class="q-prompt">What must art students do?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_1_A"><input type="radio" name="q1" value="A"><span><strong>A.</strong> Take their clay pots home before the exhibition starts.</span></label>
+      <label class="opt-label" id="lbl_1_B"><input type="radio" name="q1" value="B"><span><strong>B.</strong> Put their names on their pots if they want to keep them.</span></label>
+      <label class="opt-label" id="lbl_1_C"><input type="radio" name="q1" value="C"><span><strong>C.</strong> Help teachers tidy up the art tables before Friday afternoon.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(1, 'B', 'lbl_1', 'fb_1', '\"Label their work\" means putting their names on it. If not, unlabelled pots will be thrown/cleared away.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(1, 'lbl_1', 'fb_1')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_1"></div>
+  </div>
+
+  <!-- Q2 (PET Part 1) -->
+  <div class="q-card group-pet" id="card_2">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q2</span>
+        <span class="tag-exam tag-pet">PET Part 1</span>
+      </div>
+      <span class="q-type">Email Notice (3-Choice)</span>
+    </div>
+    <div class="passage-box passage-notice">
+      ✉️ <strong>Email from Coach Miller:</strong><br>
+      <em>"Thursday's basketball practice will start 30 minutes earlier at 3:45 p.m. because the gym is needed for parent-teacher conferences at 5:00 p.m. Bring your water bottles directly to the court."</em>
+    </div>
+    <div class="q-prompt">What has changed about basketball practice?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_2_A"><input type="radio" name="q2" value="A"><span><strong>A.</strong> It will take place in a different gym hall.</span></label>
+      <label class="opt-label" id="lbl_2_B"><input type="radio" name="q2" value="B"><span><strong>B.</strong> It has been cancelled because of a school meeting.</span></label>
+      <label class="opt-label" id="lbl_2_C"><input type="radio" name="q2" value="C"><span><strong>C.</strong> It will begin earlier than its usual time.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(2, 'C', 'lbl_2', 'fb_2', '\"will start 30 minutes earlier at 3:45 p.m.\" means the start time is moved forward.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(2, 'lbl_2', 'fb_2')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_2"></div>
+  </div>
+
+  <!-- Q3 (PET Part 2) -->
+  <div class="q-card group-pet" id="card_3">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q3</span>
+        <span class="tag-exam tag-pet">PET Part 2</span>
+      </div>
+      <span class="q-type">Profile Matching</span>
+    </div>
+    <div class="passage-box passage-story">
+      👦 <strong>Student Profile: Leo (Age 11)</strong><br>
+      Leo loves drawing cartoon animals. He is looking for a weekend morning club where <strong>all paper and markers are provided</strong> so he doesn't need to carry supplies.
+    </div>
+    <div class="q-prompt">Which after-school club is the best match for Leo?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_3_A"><input type="radio" name="q3" value="A"><span><strong>A. Digital Canvas:</strong> Saturday 9:30 a.m. Draw cartoon avatars on school iPads. No paper art is taught.</span></label>
+      <label class="opt-label" id="lbl_3_B"><input type="radio" name="q3" value="B"><span><strong>B. Comic Sketchers:</strong> Sunday 10:00 a.m. Sketch comic animals with markers. All sketchbooks and pens are ready on your desk for free.</span></label>
+      <label class="opt-label" id="lbl_3_C"><input type="radio" name="q3" value="C"><span><strong>C. Junior Painters:</strong> Saturday 10:00 a.m. Acrylic painting. Students must bring their own paints and brushes.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(3, 'B', 'lbl_3', 'fb_3', 'Comic Sketchers meets all three criteria: 1) cartoon/comic animals, 2) Sunday 10:00 a.m. (weekend morning), and 3) all pens and sketchbooks provided.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(3, 'lbl_3', 'fb_3')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_3"></div>
+  </div>
+
+  <!-- Q4 (PET Part 2) -->
+  <div class="q-card group-pet" id="card_4">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q4</span>
+        <span class="tag-exam tag-pet">PET Part 2</span>
+      </div>
+      <span class="q-type">Activity Matching</span>
+    </div>
+    <div class="passage-box passage-story">
+      👧 <strong>Student Profile: Maya (Age 10)</strong><br>
+      Maya wants to join an outdoor adventure club on weekday afternoons. She wants to learn how to read maps and compasses with other beginners.
+    </div>
+    <div class="q-prompt">Which club should Maya choose?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_4_A"><input type="radio" name="q4" value="A"><span><strong>A. Trail Explorers:</strong> Meets Tuesdays at 4:00 p.m. in the local park. Beginners learn basic map-reading and compass navigation in small teams.</span></label>
+      <label class="opt-label" id="lbl_4_B"><input type="radio" name="q4" value="B"><span><strong>B. Rock Climbers:</strong> Meets Saturdays at 9:00 a.m. at the indoor climbing wall. Teaches rope safety for beginners.</span></label>
+      <label class="opt-label" id="lbl_4_C"><input type="radio" name="q4" value="C"><span><strong>C. Mountain Hikers:</strong> Meets Thursdays at 4:30 p.m. Designed for advanced hikers with at least two years of mountain experience.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(4, 'A', 'lbl_4', 'fb_4', 'Trail Explorers matches: 1) outdoor park, 2) Tuesday 4:00 p.m. (weekday afternoon), and 3) beginners learning maps and compasses.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(4, 'lbl_4', 'fb_4')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_4"></div>
+  </div>
+
+  <!-- Q5 (PET Part 3) -->
+  <div class="q-card group-pet" id="card_5">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q5</span>
+        <span class="tag-exam tag-pet">PET Part 3</span>
+      </div>
+      <span class="q-type">Long Text Comprehension (4-Choice)</span>
+    </div>
+    <div class="passage-box passage-story">
+      <em>"When our school announced a recycled-materials robot contest, my classmate Toby and I immediately teamed up. We spent hours collecting cardboard boxes, bottle caps, and old wires from our neighbours. At first, our robot's arms kept falling off because regular glue was too weak. Toby then suggested using wire twists, which solved the problem completely and made the arms move smoothly."</em>
+    </div>
+    <div class="q-prompt">How did the students fix the problem with the robot's arms?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_5_A"><input type="radio" name="q5" value="A"><span><strong>A.</strong> They bought a stronger liquid glue from the store.</span></label>
+      <label class="opt-label" id="lbl_5_B"><input type="radio" name="q5" value="B"><span><strong>B.</strong> They replaced the arms with lighter plastic bottles.</span></label>
+      <label class="opt-label" id="lbl_5_C"><input type="radio" name="q5" value="C"><span><strong>C.</strong> They used twisted wires to connect them securely.</span></label>
+      <label class="opt-label" id="lbl_5_D"><input type="radio" name="q5" value="D"><span><strong>D.</strong> They asked their science teacher to rebuild the frame.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(5, 'C', 'lbl_5', 'fb_5', 'The text says: \"Toby then suggested using wire twists, which solved the problem completely.\"')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(5, 'lbl_5', 'fb_5')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_5"></div>
+  </div>
+
+  <!-- Q6 (PET Part 3) -->
+  <div class="q-card group-pet" id="card_6">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q6</span>
+        <span class="tag-exam tag-pet">PET Part 3</span>
+      </div>
+      <span class="q-type">Inference & Attitude (4-Choice)</span>
+    </div>
+    <div class="passage-box passage-story">
+      <em>"On the morning of the robot presentation, looking at the other teams' huge, battery-powered creations, Toby and I felt quite nervous. However, when the judges tested our cardboard robot and praised how clever our wire-joint design was, all our worries disappeared."</em>
+    </div>
+    <div class="q-prompt">What is the writer doing in this paragraph?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_6_A"><input type="radio" name="q6" value="A"><span><strong>A.</strong> Complaining that other teams had unfair advantages.</span></label>
+      <label class="opt-label" id="lbl_6_B"><input type="radio" name="q6" value="B"><span><strong>B.</strong> Describing how their feelings changed during the event.</span></label>
+      <label class="opt-label" id="lbl_6_C"><input type="radio" name="q6" value="C"><span><strong>C.</strong> Explaining why battery-powered robots are better.</span></label>
+      <label class="opt-label" id="lbl_6_D"><input type="radio" name="q6" value="D"><span><strong>D.</strong> Warning students not to enter school competitions.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(6, 'B', 'lbl_6', 'fb_6', 'The writer contrasts their initial nervousness with how their worries vanished after receiving praise from the judges.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(6, 'lbl_6', 'fb_6')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_6"></div>
+  </div>
+
+  <!-- Q7 (PET Part 4) -->
+  <div class="q-card group-pet" id="card_7">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q7</span>
+        <span class="tag-exam tag-pet">PET Part 4</span>
+      </div>
+      <span class="q-type">Sentence Insertion (Gapped Text)</span>
+    </div>
+    <div class="passage-box passage-story">
+      "Last Saturday, our family adopted a rescue puppy from the animal shelter. At first, the little dog hid behind the sofa because he felt nervous in his new home. <strong>[ Gap 16 ] _______</strong> Soon, he ran happily into the garden and began playing fetch with my younger sister."
+    </div>
+    <div class="q-prompt">Which sentence best fits in [ Gap 16 ]?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_7_A"><input type="radio" name="q7" value="A"><span><strong>A.</strong> The shelter director called to check if we had arrived safely.</span></label>
+      <label class="opt-label" id="lbl_7_B"><input type="radio" name="q7" value="B"><span><strong>B.</strong> But after we offered him some warm milk and spoke gently, he stepped forward.</span></label>
+      <label class="opt-label" id="lbl_7_C"><input type="radio" name="q7" value="C"><span><strong>C.</strong> Therefore, we decided to return to the shelter on Monday.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(7, 'B', 'lbl_7', 'fb_7', 'B forms the transition: moving from the puppy hiding behind the sofa to playing happily in the garden.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(7, 'lbl_7', 'fb_7')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_7"></div>
+  </div>
+
+  <!-- Q8 (PET Part 5) -->
+  <div class="q-card group-pet" id="card_8">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q8</span>
+        <span class="tag-exam tag-pet">PET Part 5</span>
+      </div>
+      <span class="q-type">Multiple-Choice Cloze (Vocabulary)</span>
+    </div>
+    <div class="passage-box passage-notice">
+      "Our class visited a dairy farm last Wednesday. The guide showed us how cows are milked and then <strong>(21) ______</strong> us to taste fresh cheese and butter."
+    </div>
+    <div class="q-prompt">Choose the correct verb for gap (21):</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_8_A"><input type="radio" name="q8" value="A"><span><strong>A.</strong> invited</span></label>
+      <label class="opt-label" id="lbl_8_B"><input type="radio" name="q8" value="B"><span><strong>B.</strong> suggested</span></label>
+      <label class="opt-label" id="lbl_8_C"><input type="radio" name="q8" value="C"><span><strong>C.</strong> explained</span></label>
+      <label class="opt-label" id="lbl_8_D"><input type="radio" name="q8" value="D"><span><strong>D.</strong> demanded</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(8, 'A', 'lbl_8', 'fb_8', '\"invited sb. to do sth.\" is the correct collocation. \"Suggested\" and \"explained\" do not take an object followed by an infinitive with to.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(8, 'lbl_8', 'fb_8')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_8"></div>
+  </div>
+
+  <!-- Q9 (PET Part 6) -->
+  <div class="q-card group-pet" id="card_9">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q9</span>
+        <span class="tag-exam tag-pet">PET Part 6</span>
+      </div>
+      <span class="q-type">Open Cloze (Fill 1 Word)</span>
+    </div>
+    <div class="passage-box passage-story">
+      "Dear Grandma,<br>
+      Thank you so much for the telescope! I am really interested <strong>(28) ________</strong> space and stars, so it was the best birthday present ever."
+    </div>
+    <div class="q-prompt">Type <u>ONE</u> word to fill gap (28):</div>
+    <div>
+      <input type="text" id="input_q9" class="text-input-field" placeholder="Type one word..." autocomplete="off">
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkText(9, 'input_q9', ['in'], 'fb_9', '\"in\" is the required preposition. We say \"be interested in sth.\"')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetText(9, 'input_q9', 'fb_9')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_9"></div>
+  </div>
+
+  <!-- Q10 (PET Part 6) -->
+  <div class="q-card group-pet" id="card_10">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q10</span>
+        <span class="tag-exam tag-pet">PET Part 6</span>
+      </div>
+      <span class="q-type">Open Cloze (Fill 1 Word)</span>
+    </div>
+    <div class="passage-box passage-story">
+      "Hi Daniel,<br>
+      Are you free this Saturday? I am having a barbecue party at my house <strong>(29) ________</strong> five o'clock in the afternoon."
+    </div>
+    <div class="q-prompt">Type <u>ONE</u> word to fill gap (29):</div>
+    <div>
+      <input type="text" id="input_q10" class="text-input-field" placeholder="Type one word..." autocomplete="off">
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkText(10, 'input_q10', ['at'], 'fb_10', '\"at\" is the preposition used for specific clock times (e.g. at five o\'clock).')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetText(10, 'input_q10', 'fb_10')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_10"></div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 2: TOEFL JUNIOR (QUESTIONS 11 - 20)                              -->
+  <!-- ========================================================================= -->
+
+  <div class="section-banner tj group-tj">
+    <div>
+      <h2>📙 Part II: TOEFL Junior — Questions 11 to 20</h2>
+      <p>Standardized North American format: Campus notices, science articles, vocabulary in context, inference, and Language Form & Meaning.</p>
+    </div>
+  </div>
+
+  <!-- Q11 (TJ Campus Notice) -->
+  <div class="q-card group-tj" id="card_11">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q11</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Campus Announcement (4-Choice)</span>
+    </div>
+    <div class="passage-box passage-notice">
+      🏫 <strong>Oakridge Elementary Bulletin: Spring Musical</strong><br>
+      <em>"Auditions for our musical, The Secret Forest, take place next Tuesday, March 12th in the auditorium from 3:30 p.m. to 5:00 p.m. Students wishing to audition for speaking roles must prepare a one-minute monologue. If you only wish to participate in the choir, no preparation is necessary."</em>
+    </div>
+    <div class="q-prompt">What is TRUE about students who want to sing in the choir?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_11_A"><input type="radio" name="q11" value="A"><span><strong>A.</strong> They must bring their own musical instrument to school.</span></label>
+      <label class="opt-label" id="lbl_11_B"><input type="radio" name="q11" value="B"><span><strong>B.</strong> They do not need to prepare any performance beforehand.</span></label>
+      <label class="opt-label" id="lbl_11_C"><input type="radio" name="q11" value="C"><span><strong>C.</strong> They have to audition on Wednesday instead of Tuesday.</span></label>
+      <label class="opt-label" id="lbl_11_D"><input type="radio" name="q11" value="D"><span><strong>D.</strong> They are required to recite a one-minute story.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(11, 'B', 'lbl_11', 'fb_11', 'Direct fact: \"If you only wish to participate in the choir, no preparation is necessary.\"')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(11, 'lbl_11', 'fb_11')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_11"></div>
+  </div>
+
+  <!-- Q12 (TJ Library Notice) -->
+  <div class="q-card group-tj" id="card_12">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q12</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Author's Purpose (4-Choice)</span>
+    </div>
+    <div class="passage-box passage-notice">
+      📚 <strong>Message from the School Librarian:</strong><br>
+      <em>"Please remember that all borrowed books must be returned to the library by this Friday so we can perform our yearly inventory. Students with overdue books will not receive their summer reading lists until their accounts are clear."</em>
+    </div>
+    <div class="q-prompt">Why did the librarian write this message?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_12_A"><input type="radio" name="q12" value="A"><span><strong>A.</strong> To recommend new summer books to students.</span></label>
+      <label class="opt-label" id="lbl_12_B"><input type="radio" name="q12" value="B"><span><strong>B.</strong> To remind students to bring back borrowed items on time.</span></label>
+      <label class="opt-label" id="lbl_12_C"><input type="radio" name="q12" value="C"><span><strong>C.</strong> To invite parents to volunteer at the school library.</span></label>
+      <label class="opt-label" id="lbl_12_D"><input type="radio" name="q12" value="D"><span><strong>D.</strong> To ask students to donate books for the upcoming school year.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(12, 'B', 'lbl_12', 'fb_12', 'The text states that borrowed books must be returned by Friday for the inventory check.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(12, 'lbl_12', 'fb_12')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_12"></div>
+  </div>
+
+  <!-- Q13 (TJ Science Reading: Honeybees - Main Idea) -->
+  <div class="q-card group-tj" id="card_13">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q13</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Academic Science: Main Idea</span>
+    </div>
+    <div class="passage-box passage-science">
+      Honeybees live in busy colonies with thousands of workers. When a worker bee discovers a meadow filled with sweet nectar, she returns to the hive to share this exciting news. But since bees cannot speak, she performs an ingenious figure-eight movement called the "waggle dance." The angle of her dance relative to the sun tells the hive mates the exact direction of the flowers, while the duration of the waggle indicates distance. Through this dance, other bees can fly straight to the food.
+    </div>
+    <div class="q-prompt">What is the passage mainly about?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_13_A"><input type="radio" name="q13" value="A"><span><strong>A.</strong> Why worker bees prefer sweet nectar over other foods.</span></label>
+      <label class="opt-label" id="lbl_13_B"><input type="radio" name="q13" value="B"><span><strong>B.</strong> How honeybees communicate directions to food through body movements.</span></label>
+      <label class="opt-label" id="lbl_13_C"><input type="radio" name="q13" value="C"><span><strong>C.</strong> How many bees live together inside a typical hive colony.</span></label>
+      <label class="opt-label" id="lbl_13_D"><input type="radio" name="q13" value="D"><span><strong>D.</strong> The reasons honeybees easily get lost on cloudy days.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(13, 'B', 'lbl_13', 'fb_13', 'The whole passage explains how the waggle dance communicates direction and distance to flowers.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(13, 'lbl_13', 'fb_13')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_13"></div>
+  </div>
+
+  <!-- Q14 (TJ Science Reading: Honeybees - Vocabulary) -->
+  <div class="q-card group-tj" id="card_14">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q14</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Vocabulary in Context</span>
+    </div>
+    <div class="passage-box passage-science">
+      <em>"But since bees cannot speak, she performs an <strong>ingenious</strong> figure-eight movement called the waggle dance."</em>
+    </div>
+    <div class="q-prompt">In the sentence above, the word <strong>"ingenious"</strong> is closest in meaning to:</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_14_A"><input type="radio" name="q14" value="A"><span><strong>A.</strong> noisy</span></label>
+      <label class="opt-label" id="lbl_14_B"><input type="radio" name="q14" value="B"><span><strong>B.</strong> clever</span></label>
+      <label class="opt-label" id="lbl_14_C"><input type="radio" name="q14" value="C"><span><strong>C.</strong> dangerous</span></label>
+      <label class="opt-label" id="lbl_14_D"><input type="radio" name="q14" value="D"><span><strong>D.</strong> lazy</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(14, 'B', 'lbl_14', 'fb_14', '\"Ingenious\" means smart, inventive, or clever.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(14, 'lbl_14', 'fb_14')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_14"></div>
+  </div>
+
+  <!-- Q15 (TJ Science Reading: Honeybees - Factual Detail) -->
+  <div class="q-card group-tj" id="card_15">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q15</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Factual Information</span>
+    </div>
+    <div class="passage-box passage-science">
+      <em>"The angle of her dance relative to the sun tells the hive mates the exact direction of the flowers, while the duration of the waggle indicates distance."</em>
+    </div>
+    <div class="q-prompt">According to the text, what does the <strong>duration</strong> of the waggle show?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_15_A"><input type="radio" name="q15" value="A"><span><strong>A.</strong> How far away the flower patch is.</span></label>
+      <label class="opt-label" id="lbl_15_B"><input type="radio" name="q15" value="B"><span><strong>B.</strong> How many flowers are in the meadow.</span></label>
+      <label class="opt-label" id="lbl_15_C"><input type="radio" name="q15" value="C"><span><strong>C.</strong> What color the flowers are.</span></label>
+      <label class="opt-label" id="lbl_15_D"><input type="radio" name="q15" value="D"><span><strong>D.</strong> What time of day the sun will set.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(15, 'A', 'lbl_15', 'fb_15', '\"duration... indicates distance\" directly tells us it shows how far away the flowers are.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(15, 'lbl_15', 'fb_15')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_15"></div>
+  </div>
+
+  <!-- Q16 (TJ Nature Reading: Fennec Fox) -->
+  <div class="q-card group-tj" id="card_16">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q16</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Nature & Adaptation: Detail</span>
+    </div>
+    <div class="passage-box passage-science">
+      The fennec fox lives in the sandy Sahara Desert. It is famous for its huge ears, which can grow up to six inches long. These large ears are packed with tiny blood vessels. When hot blood flows through them, heat easily radiates out into the cooler air, helping the fox keep its small body from overheating.
+    </div>
+    <div class="q-prompt">How do large ears help the fennec fox survive desert heat?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_16_A"><input type="radio" name="q16" value="A"><span><strong>A.</strong> They flap like fans to blow cool wind on its face.</span></label>
+      <label class="opt-label" id="lbl_16_B"><input type="radio" name="q16" value="B"><span><strong>B.</strong> They release body heat through tiny blood vessels.</span></label>
+      <label class="opt-label" id="lbl_16_C"><input type="radio" name="q16" value="C"><span><strong>C.</strong> They cover the fox's eyes during sandstorms.</span></label>
+      <label class="opt-label" id="lbl_16_D"><input type="radio" name="q16" value="D"><span><strong>D.</strong> They store drinking water during the dry season.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(16, 'B', 'lbl_16', 'fb_16', 'The text explains: \"When hot blood flows through them, heat easily radiates out... helping the fox keep its small body from overheating.\"')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(16, 'lbl_16', 'fb_16')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_16"></div>
+  </div>
+
+  <!-- Q17 (TJ Nature Reading: Fennec Fox - Inference) -->
+  <div class="q-card group-tj" id="card_17">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q17</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Inference</span>
+    </div>
+    <div class="passage-box passage-science">
+      <em>"In addition to heat control, the fennec fox's ears are so sensitive that it can hear insects and lizards moving beneath the underground sand dunes."</em>
+    </div>
+    <div class="q-prompt">What can be inferred about the fennec fox's diet?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_17_A"><input type="radio" name="q17" value="A"><span><strong>A.</strong> It eats small creatures that live in or under the sand.</span></label>
+      <label class="opt-label" id="lbl_17_B"><input type="radio" name="q17" value="B"><span><strong>B.</strong> It only feeds on leaves and fruits from tall desert trees.</span></label>
+      <label class="opt-label" id="lbl_17_C"><input type="radio" name="q17" value="C"><span><strong>C.</strong> It hunts large desert mammals like camels.</span></label>
+      <label class="opt-label" id="lbl_17_D"><input type="radio" name="q17" value="D"><span><strong>D.</strong> It survives without eating any food for months.</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(17, 'A', 'lbl_17', 'fb_17', 'Because it listens for insects and lizards moving under the sand, we infer that it hunts and eats these small animals.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(17, 'lbl_17', 'fb_17')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_17"></div>
+  </div>
+
+  <!-- Q18 (TJ Pronoun Reference) -->
+  <div class="q-card group-tj" id="card_18">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q18</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Pronoun Reference</span>
+    </div>
+    <div class="passage-box passage-science">
+      "Monarch butterflies travel over two thousand miles south every autumn. When winter arrives, millions of <strong>them</strong> gather on the branches of pine trees in the mountains of Mexico to stay warm together."
+    </div>
+    <div class="q-prompt">In the sentence, the word <strong>"them"</strong> refers to:</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_18_A"><input type="radio" name="q18" value="A"><span><strong>A.</strong> miles</span></label>
+      <label class="opt-label" id="lbl_18_B"><input type="radio" name="q18" value="B"><span><strong>B.</strong> Monarch butterflies</span></label>
+      <label class="opt-label" id="lbl_18_C"><input type="radio" name="q18" value="C"><span><strong>C.</strong> pine trees</span></label>
+      <label class="opt-label" id="lbl_18_D"><input type="radio" name="q18" value="D"><span><strong>D.</strong> mountains</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(18, 'B', 'lbl_18', 'fb_18', '\"them\" refers back to the plural subject \"Monarch butterflies\".')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(18, 'lbl_18', 'fb_18')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_18"></div>
+  </div>
+
+  <!-- Q19 (TJ Language Form & Meaning: Passive Voice) -->
+  <div class="q-card group-tj" id="card_19">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q19</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Language Form & Meaning (Grammar)</span>
+    </div>
+    <div class="passage-box passage-science">
+      "Because there is almost no gravity aboard the International Space Station, liquids can float around the cabin. To keep water safe, special pouches <strong>[ 19 ] _______</strong> to store drinking liquids."
+    </div>
+    <div class="q-prompt">Which verb form best completes [ 19 ]?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_19_A"><input type="radio" name="q19" value="A"><span><strong>A.</strong> are used</span></label>
+      <label class="opt-label" id="lbl_19_B"><input type="radio" name="q19" value="B"><span><strong>B.</strong> is using</span></label>
+      <label class="opt-label" id="lbl_19_C"><input type="radio" name="q19" value="C"><span><strong>C.</strong> use</span></label>
+      <label class="opt-label" id="lbl_19_D"><input type="radio" name="q19" value="D"><span><strong>D.</strong> used to</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(19, 'A', 'lbl_19', 'fb_19', '\"Pouches\" is plural and receives the action, requiring the passive voice: \"are used\".')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(19, 'lbl_19', 'fb_19')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_19"></div>
+  </div>
+
+  <!-- Q20 (TJ Language Form & Meaning: Conjunctions) -->
+  <div class="q-card group-tj" id="card_20">
+    <div class="q-header">
+      <div class="q-title-wrap">
+        <span class="q-num">Q20</span>
+        <span class="tag-exam tag-tj">TOEFL Junior</span>
+      </div>
+      <span class="q-type">Language Form & Meaning (Conjunction)</span>
+    </div>
+    <div class="passage-box passage-science">
+      "Scientists put tracking bands on sea turtles <strong>[ 20 ] _______</strong> they can learn more about their ocean migration paths."
+    </div>
+    <div class="q-prompt">Which linking word best completes [ 20 ]?</div>
+    <div class="options-list">
+      <label class="opt-label" id="lbl_20_A"><input type="radio" name="q20" value="A"><span><strong>A.</strong> so that</span></label>
+      <label class="opt-label" id="lbl_20_B"><input type="radio" name="q20" value="B"><span><strong>B.</strong> although</span></label>
+      <label class="opt-label" id="lbl_20_C"><input type="radio" name="q20" value="C"><span><strong>C.</strong> unless</span></label>
+      <label class="opt-label" id="lbl_20_D"><input type="radio" name="q20" value="D"><span><strong>D.</strong> whether</span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn-confirm" onclick="checkMCQ(20, 'A', 'lbl_20', 'fb_20', '\"so that\" expresses purpose: scientists track turtles in order to learn their paths.')">Confirm Answer</button>
+      <button class="btn-reset" onclick="resetMCQ(20, 'lbl_20', 'fb_20')">Reset</button>
+    </div>
+    <div class="feedback-box" id="fb_20"></div>
+  </div>
+
+</div>
+
+<script>
+  let completedQuestions = new Set();
+
+  function updateProgress(qNum) {
+    completedQuestions.add(qNum);
+    document.getElementById('answered-count').innerText = completedQuestions.size;
+  }
+
+  function filterView(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const petCards = document.querySelectorAll('.group-pet');
+    const tjCards = document.querySelectorAll('.group-tj');
+
+    if (type === 'all') {
+      petCards.forEach(c => c.style.display = '');
+      tjCards.forEach(c => c.style.display = '');
+    } else if (type === 'pet') {
+      petCards.forEach(c => c.style.display = '');
+      tjCards.forEach(c => c.style.display = 'none');
+    } else if (type === 'tj') {
+      petCards.forEach(c => c.style.display = 'none');
+      tjCards.forEach(c => c.style.display = '');
+    }
+  }
+
+  function checkMCQ(qNum, correctVal, labelPrefix, feedbackId, explanation) {
+    const radios = document.getElementsByName('q' + qNum);
+    let selected = null;
+    for (const r of radios) {
+      if (r.checked) {
+        selected = r.value;
+        break;
+      }
+    }
+
+    const fb = document.getElementById(feedbackId);
+    const labels = document.querySelectorAll(`[id^="${labelPrefix}_"]`);
+    labels.forEach(l => l.classList.remove('is-correct', 'is-wrong'));
+
+    if (!selected) {
+      fb.className = 'feedback-box wrong';
+      fb.innerHTML = '<div class="ans-head">⚠️ Please pick an answer first!</div>';
+      return;
+    }
+
+    const correctLabel = document.getElementById(`${labelPrefix}_${correctVal}`);
+    if (correctLabel) correctLabel.classList.add('is-correct');
+
+    if (selected === correctVal) {
+      fb.className = 'feedback-box correct';
+      fb.innerHTML = `<div class="ans-head">🎉 Correct! (Answer: ${correctVal})</div><div class="exp-text">${explanation}</div>`;
+    } else {
+      const selectedLabel = document.getElementById(`${labelPrefix}_${selected}`);
+      if (selectedLabel) selectedLabel.classList.add('is-wrong');
+      fb.className = 'feedback-box wrong';
+      fb.innerHTML = `<div class="ans-head">❌ Incorrect (Correct Answer: ${correctVal})</div><div class="exp-text">${explanation}</div>`;
+    }
+    updateProgress(qNum);
+  }
+
+  function resetMCQ(qNum, labelPrefix, feedbackId) {
+    const radios = document.getElementsByName('q' + qNum);
+    for (const r of radios) r.checked = false;
+
+    const labels = document.querySelectorAll(`[id^="${labelPrefix}_"]`);
+    labels.forEach(l => l.classList.remove('is-correct', 'is-wrong'));
+
+    const fb = document.getElementById(feedbackId);
+    fb.className = 'feedback-box';
+    fb.innerHTML = '';
+    completedQuestions.delete(qNum);
+    document.getElementById('answered-count').innerText = completedQuestions.size;
+  }
+
+  function checkText(qNum, inputId, acceptedList, feedbackId, explanation) {
+    const input = document.getElementById(inputId);
+    const fb = document.getElementById(feedbackId);
+    const val = input.value.trim().toLowerCase();
+
+    if (!val) {
+      fb.className = 'feedback-box wrong';
+      fb.innerHTML = '<div class="ans-head">⚠️ Please enter an answer!</div>';
+      return;
+    }
+
+    if (acceptedList.includes(val)) {
+      input.style.borderColor = 'var(--correct)';
+      fb.className = 'feedback-box correct';
+      fb.innerHTML = `<div class="ans-head">🎉 Correct! (Answer: "${acceptedList[0]}")</div><div class="exp-text">${explanation}</div>`;
+    } else {
+      input.style.borderColor = 'var(--wrong)';
+      fb.className = 'feedback-box wrong';
+      fb.innerHTML = `<div class="ans-head">❌ Incorrect (Correct Answer: "${acceptedList[0]}")</div><div class="exp-text">${explanation}</div>`;
+    }
+    updateProgress(qNum);
+  }
+
+  function resetText(qNum, inputId, feedbackId) {
+    const input = document.getElementById(inputId);
+    input.value = '';
+    input.style.borderColor = 'var(--border)';
+
+    const fb = document.getElementById(feedbackId);
+    fb.className = 'feedback-box';
+    fb.innerHTML = '';
+    completedQuestions.delete(qNum);
+    document.getElementById('answered-count').innerText = completedQuestions.size;
+  }
+</script>
+
+</body>
+</html>
